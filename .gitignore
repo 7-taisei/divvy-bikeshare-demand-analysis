@@ -12,3 +12,6 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# keep the small published result table
+!docs/morning_positioning_plan.csv
