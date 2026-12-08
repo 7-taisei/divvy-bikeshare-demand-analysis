@@ -16,6 +16,7 @@
 | **Q1** 利用量を左右する気象・時間要因は？ | 可視化・相関分析・重回帰 | 気温が支配的（相関 **+0.90**、標準化係数 +7,060 件/日）。Test **R² = 0.874** |
 | **Q2** 利用パターンでステーションを分類すると？ | 時間帯別利用比率 → **K-means (k=3)** | 3タイプに分類。ビジネス街集中型がループ地区（中心業務地区）に地理的に集中 |
 | **Q3** 出発・到着の非対称性から偏在をどう捉える？ | 純流量・OD分析・再配置優先度スコア | 平日は 7時に流入超 / 17–18時に流出超。補充・回収が必要な駅をスコアで順位付け |
+| **続編** 偏在をどう解決する？ | LightGBM 需要予測 → 予算つき最適配分 → 実ログでシミュレーション | 1日1,000台の再配置で機会損失を **約半減（−52%）**。予測精度が次のボトルネック |
 
 ## 主な分析結果
 
@@ -68,6 +69,34 @@
 
 🗺️ **インタラクティブ地図**: [再配置優先度マップ](https://7-taisei.github.io/divvy-bikeshare-demand-analysis/maps/rebalancing_priority_map.html)（赤=補充、青=回収、円の大きさ=優先度）
 
+## 続編：需要予測 → 再配置の最適化（「どう解決するか」）
+
+前編で見えた偏在（朝にビジネス街へ流入、夕方に流出）に対し、**限られた作業量でどこまで機会損失（貸出不可＋返却不可）を減らせるか**を、需要予測と最適化で検証しました（[`notebooks/02_demand_forecast_and_rebalancing.ipynb`](notebooks/02_demand_forecast_and_rebalancing.ipynb)）。
+
+**手法**：LightGBM で 635 駅×時間帯の出発・到着を予測 → 予測流量から各駅の「不足・満車の期待損失」を見積もり（正規近似、凸・分離可能）→ 予算内で損失がもっとも減る駅から 1 台ずつ動かす貪欲法（この構造では最適）→ **学習に使っていない 2026 年 3〜4 月の実際の乗降ログ（分単位）でシミュレーション**して評価。
+
+| 結果（テスト期間 60 日） | |
+|---|---|
+| 再配置なしの機会損失 | 約 **242 件/日**（全乗降の約 1.3%） |
+| 最適化＋LightGBM（1 日 1,000 台を取り扱う） | **−52%**（約 126 件/日の削減） |
+| 同じ予算で「過去平均」を予測に使った場合 | −45%（予測モデルの上乗せ約 7 ポイント） |
+| 完全予測を仮定した上限 | −81%（予算 2,000 台で −92%） |
+| 今の偏りを 50% に戻すだけのルール | **+21% 悪化**（朝にあふれた駅は夕方に空になるため） |
+| 効果が大きい場所 | ビジネス街集中型 −68%（108.5→34.6 件/日）、時間帯は 8〜9 時台 |
+
+![budget curve](images/p2_fig2_budget_curve.png)
+
+| 予測精度 | いつ・どこで効くか |
+|---|---|
+| ![forecast](images/p2_fig1_forecast.png) | ![when where](images/p2_fig3_when_where.png) |
+
+- 予測の精度（WAPE）は 0.84 で、「直近週と同じ時間」(1.03) や「過去平均」(1.08) より良好。日次の合計誤差は約 16%。
+- 予算を増やしても頭打ちになる（約 −52%）一方、完全予測なら伸び続けるため、**ボトルネックは作業量ではなく予測精度**。
+- 最適化が出した **平日朝 5 時の事前配置**：ビジネス街集中型の駅から約 240 台を回収し、観光・汎用型の駅に約 112 台を補充（[地図](https://7-taisei.github.io/divvy-bikeshare-demand-analysis/maps/morning_positioning_plan.html) ／ [CSV](docs/morning_positioning_plan.csv)）。
+- **未解決**：18 時台の夕方ピークはほぼ改善せず、13 時の 1 回だけの再配置では不足。夕方前のラウンド追加が次の課題。
+
+> **シミュレーションであり、実運用での検証ではありません。** 朝の在庫を定員の 50% にリセットする仮定、定員が公開フィードの現在値である点、天気予報を完全と仮定した点、トラックの経路・時間が未考慮な点、ドックレスのトリップ（全体の約 27%）が対象外である点が結果に影響します。詳細はノートブック末尾に記載しています。
+
 ## データと前処理
 
 | データ | 内容 | 入手 |
@@ -90,17 +119,21 @@
 ### 今後の展望
 
 1. 気温の影響を除いた学術カレンダー効果の定量化
-2. 「何時に何台動かすか」の時間帯別最適再配置（線形計画法・強化学習）
-3. 前日実績や気温差を加えたランダムフォレスト等による翌日需要予測
+2. 夕方前の再配置ラウンドの追加と、トラックの経路・時間を含めた一体最適化（続編で時間帯別の配分までは実施済み）
+3. 予測の不確実性（分位点予測）を最適化に直接入れる／過少予測の補正
+4. 日本の都市（東京・大阪など）のポート型データへの適用
 
 ## リポジトリ構成
 
 ```
-├── notebooks/divvy_bikeshare_analysis.ipynb   # 分析ノートブック（実行結果つき・Google Colab 用）
+├── notebooks/
+│   ├── 01_divvy_bikeshare_analysis.ipynb         # 前編：要因分析・クラスタリング・偏在分析（Colab 用）
+│   └── 02_demand_forecast_and_rebalancing.ipynb  # 続編：需要予測 → 再配置の最適化
+├── src/
+│   ├── prepare_data.py                        # 続編用のデータ整形（駅×時間帯の出発/到着、分単位イベント、時間別気象）
+│   └── rebal.py                               # 特徴量・予算つき最適配分
 ├── images/                                    # ノートブックから書き出した図
-├── docs/                                      # GitHub Pages（インタラクティブ地図）
-│   ├── index.html
-│   └── maps/*.html
+├── docs/                                      # GitHub Pages（インタラクティブ地図）と朝の配置プランCSV
 ├── data/README.md                             # データの取得方法
 └── requirements.txt
 ```
@@ -111,10 +144,17 @@
 
 ```bash
 pip install -r requirements.txt
-jupyter lab notebooks/divvy_bikeshare_analysis.ipynb
+jupyter lab notebooks/01_divvy_bikeshare_analysis.ipynb
 ```
 
-**使用技術**: Python / pandas / NumPy / scikit-learn（LinearRegression, K-means）/ matplotlib / seaborn / folium / Open-Meteo API
+続編（02）は、月次 zip を `data/raw/` に置いてから次を実行し、ノートブックを `notebooks/` から開きます（約 15 分、メモリ 8GB 以上推奨）。
+
+```bash
+python src/prepare_data.py data/raw data/ref data/processed
+jupyter lab notebooks/02_demand_forecast_and_rebalancing.ipynb
+```
+
+**使用技術**: Python / pandas / NumPy / SciPy / scikit-learn（LinearRegression, K-means）/ LightGBM / matplotlib / seaborn / folium / Open-Meteo API / Divvy GBFS
 
 > 本プロジェクトは大学の授業（データハンドリング）の期末課題をもとに、公開用に再構成したものです。
 
@@ -138,7 +178,9 @@ The motivation comes from my own daily use of Japan's LUUP e-bike/e-scooter shar
 | Q2. Can stations be grouped by usage pattern? | 48-dim hourly usage ratios → K-means (k = 3) | 3 types: business-district (96 stations), mixed residential (152), tourist/general (444). Using time profiles only, the business cluster concentrates in the Chicago Loop. |
 | Q3. How does the imbalance look? | Net flow (departures − arrivals), OD analysis, priority score | Weekdays: net inflow ≈ 7 am, net outflow ≈ 5–6 pm. Priority score = \|net flow\| × log(total trips) ranks stations needing restocking (e.g., Columbus Dr & Randolph St) or pickup (e.g., Franklin St & Monroe St). Restock/pickup stations sit close together downtown, suggesting short-distance rebalancing. |
 
-Interactive maps (GitHub Pages): station clusters, top-50 OD flows, rebalancing priority — see the links above.
+**Follow-up — from diagnosis to a solution** (`notebooks/02_demand_forecast_and_rebalancing.ipynb`): a LightGBM station×hour demand forecast feeds a budgeted allocation (convex expected-loss per station, solved greedily) and is evaluated by replaying the real trip log of Mar–Apr 2026 (held out). With ~1,000 bike-handlings per day the simulated lost demand (failed rentals + failed returns) falls by **52%** (from ~242/day); a historical-average forecast achieves 45%, a perfect forecast 81%. Gains concentrate in the morning business-district stations (−68%); the evening peak is not solved yet. This is a **simulation** under stated assumptions (50% morning reset, current dock capacities from the public GBFS feed, perfect weather forecast, no truck routing, dockless trips excluded).
+
+Interactive maps (GitHub Pages): station clusters, top-50 OD flows, rebalancing priority, weekday-morning pre-positioning plan — see the links above.
 
 ## Data & caveats
 
@@ -149,6 +191,6 @@ Interactive maps (GitHub Pages): station clusters, top-50 OD flows, rebalancing 
 
 ## Reproduce
 
-Developed on Google Colab. To run locally: `pip install -r requirements.txt`, place the monthly Divvy CSVs in `data/raw/`, set `BASE` in the notebook, and open `notebooks/divvy_bikeshare_analysis.ipynb`.
+Developed on Google Colab. To run locally: `pip install -r requirements.txt`, place the monthly Divvy CSVs in `data/raw/`, set `BASE` in the notebook, and open `notebooks/01_divvy_bikeshare_analysis.ipynb`.
 
 *Built on coursework (Data Handling, final project), reorganized for public sharing.*

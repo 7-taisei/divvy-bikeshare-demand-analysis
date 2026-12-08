@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_55cffda95fe411ad316eddcb4603d007 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style="position:fixed;bottom:30px;left:30px;z-index:1000;background:white;padding:10px 12px;border:1px solid #999;
+border-radius:6px;font-size:13px;"><b>朝5時の事前配置（平日・平均）</b><br><span style="color:#e03131;">●</span> 補充（+台）　
+<span style="color:#1971c2;">●</span> 回収（−台）<br>円の大きさ ∝ 台数</div>
+    
+            <div class="folium-map" id="map_55cffda95fe411ad316eddcb4603d007" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_55cffda95fe411ad316eddcb4603d007 = L.map(
+                "map_55cffda95fe411ad316eddcb4603d007",
+                {
+                    center: [41.88, -87.65],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_87fb4c20165dafe717de88c3e6edca3e = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_87fb4c20165dafe717de88c3e6edca3e.addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            var circle_marker_2b6b9b00ac3aea4d02b39340d4ba42bc = L.circleMarker(
+                [41.880317, -87.635185],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.558139534883722, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2b6b9b00ac3aea4d02b39340d4ba42bc.bindTooltip(
+                `<div>
+                     Franklin St & Monroe St<br>ビジネス街集中型<br>定員48台<br>朝5時の平均調整: -12.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f57229d86780bdc8a0eb0d86934226ab = L.circleMarker(
+                [41.897764, -87.642884],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.930232558139537, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_f57229d86780bdc8a0eb0d86934226ab.bindTooltip(
+                `<div>
+                     Larrabee St & Kingsbury St 1<br>ビジネス街集中型<br>定員43台<br>朝5時の平均調整: -9.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_471395dc11f5c83a2c908863a4f0709e = L.circleMarker(
+                [41.878166, -87.631929],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13.930232558139537, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_471395dc11f5c83a2c908863a4f0709e.bindTooltip(
+                `<div>
+                     LaSalle St & Jackson Blvd<br>ビジネス街集中型<br>定員35台<br>朝5時の平均調整: -9.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_745b9ce8eeeaa51b8b5ffe320d11a9ac = L.circleMarker(
+                [41.791478, -87.599861],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.651162790697676, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_745b9ce8eeeaa51b8b5ffe320d11a9ac.bindTooltip(
+                `<div>
+                     University Ave & 57th St<br>ビジネス街集中型<br>定員48台<br>朝5時の平均調整: -7.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0b90a814ce29e778ba0cbfdc1baee89 = L.circleMarker(
+                [41.89758, -87.6429],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.232558139534884, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_f0b90a814ce29e778ba0cbfdc1baee89.bindTooltip(
+                `<div>
+                     Larrabee St & Kingsbury St 2<br>ビジネス街集中型<br>定員27台<br>朝5時の平均調整: -7.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc4dc434b8fc61e4c2fdec226dd0677e = L.circleMarker(
+                [41.885837, -87.6355],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11.0, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_dc4dc434b8fc61e4c2fdec226dd0677e.bindTooltip(
+                `<div>
+                     Franklin St & Lake St<br>ビジネス街集中型<br>定員40台<br>朝5時の平均調整: -7.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_328c50e43ef9036a89535c6650cbb77c = L.circleMarker(
+                [41.968445, -87.674226],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.930232558139535, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_328c50e43ef9036a89535c6650cbb77c.bindTooltip(
+                `<div>
+                     Ravenswood Ave & Lawrence Ave<br>ビジネス街集中型<br>定員47台<br>朝5時の平均調整: -6.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8347c96adc2277e322a01bf03a4ec99b = L.circleMarker(
+                [41.89445, -87.62268],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.906976744186046, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_8347c96adc2277e322a01bf03a4ec99b.bindTooltip(
+                `<div>
+                     St. Clair St & Erie St 2<br>ビジネス街集中型<br>定員30台<br>朝5時の平均調整: -6.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37ff1cae7e2ac847de07e6a1c66c840f = L.circleMarker(
+                [41.8777079559, -87.6353211408],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.581395348837209, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_37ff1cae7e2ac847de07e6a1c66c840f.bindTooltip(
+                `<div>
+                     Franklin St & Jackson Blvd<br>ビジネス街集中型<br>定員39台<br>朝5時の平均調整: -6.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4212e4891fd7f505632d01e92a0a85b = L.circleMarker(
+                [41.88454, -87.63732],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.348837209302324, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_f4212e4891fd7f505632d01e92a0a85b.bindTooltip(
+                `<div>
+                     Wacker Dr & Randolph St<br>ビジネス街集中型<br>定員24台<br>朝5時の平均調整: -6.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1598e652ea1a63f99190c3cabd52dc7d = L.circleMarker(
+                [41.88206, -87.62964],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.837209302325581, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_1598e652ea1a63f99190c3cabd52dc7d.bindTooltip(
+                `<div>
+                     Dearborn St & Madison St<br>ビジネス街集中型<br>定員19台<br>朝5時の平均調整: -5.8台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf9af524569848e333355eadd4adf74f = L.circleMarker(
+                [41.88602082773, -87.6308760584],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.534883720930232, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_cf9af524569848e333355eadd4adf74f.bindTooltip(
+                `<div>
+                     Clark St & Lake St<br>ビジネス街集中型<br>定員42台<br>朝5時の平均調整: -5.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eb5091dd4d685f89d08bedaa6ac52a6b = L.circleMarker(
+                [41.888243, -87.63639],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.162790697674419, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_eb5091dd4d685f89d08bedaa6ac52a6b.bindTooltip(
+                `<div>
+                     Orleans St & Merchandise Mart Plaza<br>ビジネス街集中型<br>定員54台<br>朝5時の平均調整: -5.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_436d532b8617f11dfbb221ac863a30a0 = L.circleMarker(
+                [41.878125, -87.639968],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.13953488372093, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_436d532b8617f11dfbb221ac863a30a0.bindTooltip(
+                `<div>
+                     Canal St & Jackson Blvd<br>ビジネス街集中型<br>定員31台<br>朝5時の平均調整: -5.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e9f48e64d9fd9a6c0b585bab7008661 = L.circleMarker(
+                [41.884295, -87.633963],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.13953488372093, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_0e9f48e64d9fd9a6c0b585bab7008661.bindTooltip(
+                `<div>
+                     Wells St & Randolph St<br>ビジネス街集中型<br>定員42台<br>朝5時の平均調整: -5.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2a2f983f5d777d2938b55403957a5123 = L.circleMarker(
+                [41.88199, -87.63418],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.023255813953488, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2a2f983f5d777d2938b55403957a5123.bindTooltip(
+                `<div>
+                     Wells St & Madison St<br>ビジネス街集中型<br>定員30台<br>朝5時の平均調整: -5.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d081a038262de2c4756466a6c5f141a9 = L.circleMarker(
+                [41.88318, -87.63511],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.023255813953488, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_d081a038262de2c4756466a6c5f141a9.bindTooltip(
+                `<div>
+                     Franklin St & Washington St<br>ビジネス街集中型<br>定員36台<br>朝5時の平均調整: -5.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f4d92de521d646be0eac7359942f289e = L.circleMarker(
+                [41.88314336439022, -87.63724207878113],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9.0, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_f4d92de521d646be0eac7359942f289e.bindTooltip(
+                `<div>
+                     Wacker Dr & Washington St<br>ビジネス街集中型<br>定員30台<br>朝5時の平均調整: -5.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ff8c00656f690eb6e5a4bc22d4a9680 = L.circleMarker(
+                [41.87306108789792, -87.66913488507271],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.837209302325581, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_0ff8c00656f690eb6e5a4bc22d4a9680.bindTooltip(
+                `<div>
+                     Paulina St & Flournoy St<br>ビジネス街集中型<br>定員31台<br>朝5時の平均調整: -4.8台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2ce6c07d9adbead104dba249844fc403 = L.circleMarker(
+                [41.788746, -87.601334],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.581395348837209, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2ce6c07d9adbead104dba249844fc403.bindTooltip(
+                `<div>
+                     Ellis Ave & 58th St<br>ビジネス街集中型<br>定員19台<br>朝5時の平均調整: -4.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce547319361416c5be046730d6d2f51f = L.circleMarker(
+                [41.87943409140013, -87.63550400733948],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.581395348837209, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_ce547319361416c5be046730d6d2f51f.bindTooltip(
+                `<div>
+                     Franklin St & Adams St <br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -4.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_53a29619727846343a0e140ca8460c6d = L.circleMarker(
+                [41.886022, -87.624398],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.511627906976745, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_53a29619727846343a0e140ca8460c6d.bindTooltip(
+                `<div>
+                     Michigan Ave & Lake St<br>観光・汎用型<br>定員35台<br>朝5時の平均調整: -4.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3559fe91820f8efdb13843896f72eeaf = L.circleMarker(
+                [41.88907, -87.63835],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.418604651162791, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_3559fe91820f8efdb13843896f72eeaf.bindTooltip(
+                `<div>
+                     Kingsbury St & Kinzie St 1<br>ビジネス街集中型<br>定員27台<br>朝5時の平均調整: -4.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_838e49321e4e219aff3734d740e093a0 = L.circleMarker(
+                [41.886871, -87.648089],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.186046511627907, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_838e49321e4e219aff3734d740e093a0.bindTooltip(
+                `<div>
+                     Fulton Market<br>ビジネス街集中型<br>定員30台<br>朝5時の平均調整: -4.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fadf4dd714dc4c36c77094da5af7f6f4 = L.circleMarker(
+                [41.87801, -87.62599],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.162790697674419, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_fadf4dd714dc4c36c77094da5af7f6f4.bindTooltip(
+                `<div>
+                     Wabash Ave & Jackson Blvd<br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -4.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8d31236700ff7550532b383717918c39 = L.circleMarker(
+                [41.882664, -87.63253],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.837209302325581, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_8d31236700ff7550532b383717918c39.bindTooltip(
+                `<div>
+                     LaSalle St & Calhoun Pl <br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -3.8台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c720dd73c5bc964e40862725d99ca77 = L.circleMarker(
+                [41.871262, -87.673688],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.767441860465116, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2c720dd73c5bc964e40862725d99ca77.bindTooltip(
+                `<div>
+                     Wolcott Ave & Polk St<br>ビジネス街集中型<br>定員23台<br>朝5時の平均調整: -3.8台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c33ac0a815e0a3d2a1b3f7d1bc6c6887 = L.circleMarker(
+                [41.88937546663168, -87.62707650661469],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.72093023255814, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_c33ac0a815e0a3d2a1b3f7d1bc6c6887.bindTooltip(
+                `<div>
+                     State St & Kinzie St<br>ビジネス街集中型<br>定員32台<br>朝5時の平均調整: -3.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87ce6071f79a41da5891fa9f973eda28 = L.circleMarker(
+                [41.88896, -87.64973],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.697674418604651, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_87ce6071f79a41da5891fa9f973eda28.bindTooltip(
+                `<div>
+                     Peoria St & Kinzie St<br>ビジネス街集中型<br>定員19台<br>朝5時の平均調整: -3.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_549d1469b8a7041b461605d13a364b5d = L.circleMarker(
+                [41.903222, -87.634324],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.674418604651162, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_549d1469b8a7041b461605d13a364b5d.bindTooltip(
+                `<div>
+                     Wells St & Elm St<br>観光・汎用型<br>定員23台<br>朝5時の平均調整: +3.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3d7cf91aa73e72607728178471233143 = L.circleMarker(
+                [41.889188, -87.638387],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.674418604651162, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_3d7cf91aa73e72607728178471233143.bindTooltip(
+                `<div>
+                     Kingsbury St & Kinzie St 2<br>観光・汎用型<br>定員32台<br>朝5時の平均調整: -3.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8a5bbbb4f375e60af660245ead50114 = L.circleMarker(
+                [41.87207763285, -87.6295437729],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.651162790697674, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_a8a5bbbb4f375e60af660245ead50114.bindTooltip(
+                `<div>
+                     Federal St & Polk St<br>観光・汎用型<br>定員30台<br>朝5時の平均調整: +3.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c7c44852160d33f0963f5c038f51fbe = L.circleMarker(
+                [41.884241, -87.629634],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.581395348837209, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_8c7c44852160d33f0963f5c038f51fbe.bindTooltip(
+                `<div>
+                     Daley Center Plaza<br>ビジネス街集中型<br>定員60台<br>朝5時の平均調整: -3.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8971baa6892904c7c9332cde1112b73a = L.circleMarker(
+                [41.88597, -87.63999],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.534883720930233, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_8971baa6892904c7c9332cde1112b73a.bindTooltip(
+                `<div>
+                     Canal St & Lake St<br>ビジネス街集中型<br>定員36台<br>朝5時の平均調整: -3.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e53b747cb829f636568bba11bf758d09 = L.circleMarker(
+                [41.87934437346, -87.6319852213],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.488372093023256, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_e53b747cb829f636568bba11bf758d09.bindTooltip(
+                `<div>
+                     LaSalle St & Adams St<br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -3.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a63cd8965cb08e6ce8349c0540f866ab = L.circleMarker(
+                [41.90297, -87.6313],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.488372093023256, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_a63cd8965cb08e6ce8349c0540f866ab.bindTooltip(
+                `<div>
+                     Clark St & Elm St<br>観光・汎用型<br>定員39台<br>朝5時の平均調整: +3.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec8e80af168bfb22e5def4866faf6c9b = L.circleMarker(
+                [41.88668, -87.65315],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.348837209302326, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_ec8e80af168bfb22e5def4866faf6c9b.bindTooltip(
+                `<div>
+                     Carpenter St & Fulton St<br>ビジネス街集中型<br>定員11台<br>朝5時の平均調整: -3.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be63470de9ea3df07e7212b7e314b4d4 = L.circleMarker(
+                [41.88577925240433, -87.65102460980414],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.348837209302326, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_be63470de9ea3df07e7212b7e314b4d4.bindTooltip(
+                `<div>
+                     Sangamon St & Lake St<br>住宅街複合型<br>定員24台<br>朝5時の平均調整: -3.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ccddafecaac62e076da3a5abd8bac79 = L.circleMarker(
+                [41.87222873224032, -87.66136385500431],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.325581395348838, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_4ccddafecaac62e076da3a5abd8bac79.bindTooltip(
+                `<div>
+                     Loomis St & Lexington St<br>観光・汎用型<br>定員20台<br>朝5時の平均調整: +3.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_16ceb6740744fbe82d55f74405535d9e = L.circleMarker(
+                [41.8793563587, -87.6297910363],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.325581395348838, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_16ceb6740744fbe82d55f74405535d9e.bindTooltip(
+                `<div>
+                     Dearborn St & Adams St 1<br>ビジネス街集中型<br>定員30台<br>朝5時の平均調整: -3.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_595a8129b4fddccfc8a5d04ca1f7c0b4 = L.circleMarker(
+                [41.871514, -87.669886],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.279069767441861, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_595a8129b4fddccfc8a5d04ca1f7c0b4.bindTooltip(
+                `<div>
+                     Hermitage Ave & Polk St<br>ビジネス街集中型<br>定員16台<br>朝5時の平均調整: -3.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_83e6a1efa85417387f311975d9229e85 = L.circleMarker(
+                [41.867888, -87.623041],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.232558139534884, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_83e6a1efa85417387f311975d9229e85.bindTooltip(
+                `<div>
+                     Indiana Ave & Roosevelt Rd<br>観光・汎用型<br>定員39台<br>朝5時の平均調整: +3.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07e37fcf2f9e97f341d648f2305c381c = L.circleMarker(
+                [41.88139, -87.63542],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.046511627906977, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_07e37fcf2f9e97f341d648f2305c381c.bindTooltip(
+                `<div>
+                     Franklin St & Madison St<br>ビジネス街集中型<br>定員11台<br>朝5時の平均調整: -3.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6be54fcd240c0cd537a32dda821796cc = L.circleMarker(
+                [41.883, -87.63396],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.930232558139535, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_6be54fcd240c0cd537a32dda821796cc.bindTooltip(
+                `<div>
+                     Wells St & Washington St<br>ビジネス街集中型<br>定員11台<br>朝5時の平均調整: -2.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0a53c62c47b20248ca1b0e642cf2e72e = L.circleMarker(
+                [41.8939139, -87.6417358],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.8604651162790695, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_0a53c62c47b20248ca1b0e642cf2e72e.bindTooltip(
+                `<div>
+                     Kingsbury St & Erie St<br>観光・汎用型<br>定員23台<br>朝5時の平均調整: +2.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02d9ed939f5d6bcc27c345dc44e63a21 = L.circleMarker(
+                [41.895748, -87.620104],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.837209302325581, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_02d9ed939f5d6bcc27c345dc44e63a21.bindTooltip(
+                `<div>
+                     Fairbanks St & Superior St<br>ビジネス街集中型<br>定員11台<br>朝5時の平均調整: -2.8台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73f539286a7d023b02174f0e8ad5719a = L.circleMarker(
+                [41.918306, -87.636282],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.813953488372093, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_73f539286a7d023b02174f0e8ad5719a.bindTooltip(
+                `<div>
+                     Clark St & Armitage Ave<br>観光・汎用型<br>定員31台<br>朝5時の平均調整: +2.8台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_00ad4bc4f4ef6fba637259240152e81d = L.circleMarker(
+                [41.915689, -87.6346],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.7441860465116275, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_00ad4bc4f4ef6fba637259240152e81d.bindTooltip(
+                `<div>
+                     Clark St & Lincoln Ave<br>観光・汎用型<br>定員24台<br>朝5時の平均調整: +2.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aa09740bfcee4c52bf0705d7edf951b5 = L.circleMarker(
+                [41.88672, -87.65957],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.720930232558139, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_aa09740bfcee4c52bf0705d7edf951b5.bindTooltip(
+                `<div>
+                     Elizabeth St & Fulton St<br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -2.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6958d95c6857ffb3f0179afea07686da = L.circleMarker(
+                [41.87273154226308, -87.63351649045944],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.720930232558139, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_6958d95c6857ffb3f0179afea07686da.bindTooltip(
+                `<div>
+                     Wells St & Polk St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +2.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e364eb2e4be36d7cb883e5fa3f7de801 = L.circleMarker(
+                [41.87963, -87.62937],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.697674418604651, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_e364eb2e4be36d7cb883e5fa3f7de801.bindTooltip(
+                `<div>
+                     Dearborn St & Adams St 2<br>ビジネス街集中型<br>定員18台<br>朝5時の平均調整: -2.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_35452d47b106af0f949a1128cda2e0bf = L.circleMarker(
+                [41.787878, -87.598906],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.674418604651162, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_35452d47b106af0f949a1128cda2e0bf.bindTooltip(
+                `<div>
+                     University Ave & 59th St<br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -2.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_af718b6c174de030ed506fd462488938 = L.circleMarker(
+                [41.9256163, -87.6536574],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.651162790697674, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_af718b6c174de030ed506fd462488938.bindTooltip(
+                `<div>
+                     Sheffield Ave & Fullerton Ave<br>観光・汎用型<br>定員28台<br>朝5時の平均調整: -2.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_85425b714334e7284ff23630cfe01921 = L.circleMarker(
+                [41.9918, -87.67489],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.604651162790698, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_85425b714334e7284ff23630cfe01921.bindTooltip(
+                `<div>
+                     Peterson/Ridge Metra<br>ビジネス街集中型<br>定員20台<br>朝5時の平均調整: -2.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7e0b2b93a46a3d5262a7de5c369dec5b = L.circleMarker(
+                [41.869265218438194, -87.67373085021973],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.558139534883721, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_7e0b2b93a46a3d5262a7de5c369dec5b.bindTooltip(
+                `<div>
+                     Wood St & Taylor St (Temp)<br>ビジネス街集中型<br>定員23台<br>朝5時の平均調整: -2.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1db96dfdbe2c4e0a34488b521b011a62 = L.circleMarker(
+                [41.871737, -87.65103],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.511627906976744, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_1db96dfdbe2c4e0a34488b521b011a62.bindTooltip(
+                `<div>
+                     Morgan St & Polk St<br>ビジネス街集中型<br>定員19台<br>朝5時の平均調整: -2.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2cbc957b260b857194fa39d8a81bbb0d = L.circleMarker(
+                [41.87772613, -87.65478743],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.488372093023256, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2cbc957b260b857194fa39d8a81bbb0d.bindTooltip(
+                `<div>
+                     Aberdeen St & Jackson Blvd<br>観光・汎用型<br>定員23台<br>朝5時の平均調整: +2.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3c3a98b4ee4fb64ab1b28f660615c93 = L.circleMarker(
+                [41.907993, -87.631501],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.465116279069767, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_e3c3a98b4ee4fb64ab1b28f660615c93.bindTooltip(
+                `<div>
+                     Clark St & Schiller St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +2.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_adf054e8f60d492692f0d40653d272b1 = L.circleMarker(
+                [41.89084704062381, -87.61861681938171],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.441860465116279, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_adf054e8f60d492692f0d40653d272b1.bindTooltip(
+                `<div>
+                     New St & Illinois St<br>観光・汎用型<br>定員31台<br>朝5時の平均調整: +2.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_986b0bed25e3d1a36efcc10697dea150 = L.circleMarker(
+                [41.8947953, -87.6343743],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.441860465116279, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_986b0bed25e3d1a36efcc10697dea150.bindTooltip(
+                `<div>
+                     Wells St & Huron St<br>観光・汎用型<br>定員28台<br>朝5時の平均調整: +2.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cab24fa017c61f39055cc3282da9c023 = L.circleMarker(
+                [41.89993001, -87.63443007],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.4186046511627906, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_cab24fa017c61f39055cc3282da9c023.bindTooltip(
+                `<div>
+                     Wells St & Walton St<br>観光・汎用型<br>定員30台<br>朝5時の平均調整: +2.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96cb1938db240dc8648c57be70a9fd14 = L.circleMarker(
+                [41.940231918108594, -87.65294373035431],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.4186046511627906, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_96cb1938db240dc8648c57be70a9fd14.bindTooltip(
+                `<div>
+                     Wilton Ave & Belmont Ave<br>住宅街複合型<br>定員27台<br>朝5時の平均調整: -2.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5518b72a0afb87a9737f0667a0d89b3f = L.circleMarker(
+                [41.912133, -87.634656],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.395348837209302, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_5518b72a0afb87a9737f0667a0d89b3f.bindTooltip(
+                `<div>
+                     Wells St & Concord Ln<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +2.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fb5509e870b7051ce9af6888a6e9534 = L.circleMarker(
+                [41.8832, -87.62662],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.372093023255815, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2fb5509e870b7051ce9af6888a6e9534.bindTooltip(
+                `<div>
+                     Wabash Ave & Washington St<br>観光・汎用型<br>定員30台<br>朝5時の平均調整: -2.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d52c25888cd1ae14a3a616359a60cd1b = L.circleMarker(
+                [41.87926, -87.63879],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.348837209302326, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_d52c25888cd1ae14a3a616359a60cd1b.bindTooltip(
+                `<div>
+                     Riverside Plaza & Adams St<br>ビジネス街集中型<br>定員23台<br>朝5時の平均調整: -2.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3e777c5c617a3b2c952fd5552298d5c = L.circleMarker(
+                [41.8956873705344, -87.67713508286369],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.325581395348838, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_e3e777c5c617a3b2c952fd5552298d5c.bindTooltip(
+                `<div>
+                     Damen Ave & Chicago Ave<br>住宅街複合型<br>定員20台<br>朝5時の平均調整: +2.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34a2e699e0c34756e0aba41a648c5f7d = L.circleMarker(
+                [41.789381, -87.596479],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.2558139534883725, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_34a2e699e0c34756e0aba41a648c5f7d.bindTooltip(
+                `<div>
+                     Woodlawn Ave & 58th St<br>ビジネス街集中型<br>定員18台<br>朝5時の平均調整: -2.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fafe290fc02bd1cf4b304421fb3c8d4f = L.circleMarker(
+                [41.889906, -87.634266],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.186046511627907, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_fafe290fc02bd1cf4b304421fb3c8d4f.bindTooltip(
+                `<div>
+                     Wells St & Hubbard St<br>観光・汎用型<br>定員42台<br>朝5時の平均調整: -2.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a56d30f0b9299e4ed0ea518bd6d317b = L.circleMarker(
+                [41.90192, -87.63026],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.186046511627907, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_6a56d30f0b9299e4ed0ea518bd6d317b.bindTooltip(
+                `<div>
+                     Dearborn St & Maple St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +2.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e49fcffea5b1ace0bac98e0e627aba09 = L.circleMarker(
+                [41.874255, -87.639573],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.162790697674419, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_e49fcffea5b1ace0bac98e0e627aba09.bindTooltip(
+                `<div>
+                     Canal St & Harrison St<br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -2.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2c595cdb478c5e14b0503947c3959e7 = L.circleMarker(
+                [41.906724, -87.63483],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.093023255813954, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_f2c595cdb478c5e14b0503947c3959e7.bindTooltip(
+                `<div>
+                     Wells St & Evergreen Ave<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +2.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_72f0e3a607f556d15b9f96d5584f7e33 = L.circleMarker(
+                [41.88299, -87.6293],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.069767441860465, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_72f0e3a607f556d15b9f96d5584f7e33.bindTooltip(
+                `<div>
+                     Dearborn St & Washington St<br>ビジネス街集中型<br>定員18台<br>朝5時の平均調整: -2.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ecc2a548d86ea27614f5ee0cb7a3155a = L.circleMarker(
+                [41.888716036, -87.6444478533],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.069767441860465, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_ecc2a548d86ea27614f5ee0cb7a3155a.bindTooltip(
+                `<div>
+                     Desplaines St & Kinzie St<br>観光・汎用型<br>定員27台<br>朝5時の平均調整: +2.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ed535333a30866efcc6765674b5c59f2 = L.circleMarker(
+                [41.894556, -87.653449],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.046511627906977, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_ed535333a30866efcc6765674b5c59f2.bindTooltip(
+                `<div>
+                     Carpenter St & Huron St<br>観光・汎用型<br>定員20台<br>朝5時の平均調整: +2.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3425c3ea04d56973984dfd763a4ebdcf = L.circleMarker(
+                [41.896944626370825, -87.62175768613815],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.023255813953488, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_3425c3ea04d56973984dfd763a4ebdcf.bindTooltip(
+                `<div>
+                     Mies van der Rohe Way & Chicago Ave<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: -2.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f5ff92032a1fd74ad1cc898726183660 = L.circleMarker(
+                [41.870769, -87.625734],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.883720930232558, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_f5ff92032a1fd74ad1cc898726183660.bindTooltip(
+                `<div>
+                     Wabash Ave & 9th St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e1d8d0f64a8296ea6a78d32e38dbf53 = L.circleMarker(
+                [41.787877, -87.590461],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.8604651162790695, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2e1d8d0f64a8296ea6a78d32e38dbf53.bindTooltip(
+                `<div>
+                     Blackstone Ave & 59th St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_40a05591c7312fcaba518e14bdafb43b = L.circleMarker(
+                [41.895634, -87.672069],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.8604651162790695, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_40a05591c7312fcaba518e14bdafb43b.bindTooltip(
+                `<div>
+                     Wood St & Chicago Ave<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.9台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ee06d5907c33c94e14b5d2431c2cbe48 = L.circleMarker(
+                [41.86938, -87.6555],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.767441860465116, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_ee06d5907c33c94e14b5d2431c2cbe48.bindTooltip(
+                `<div>
+                     May St & Taylor St<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.8台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1a7fddbd77b6ba536c3ec2210d23bab = L.circleMarker(
+                [41.899181, -87.6722],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.72093023255814, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_b1a7fddbd77b6ba536c3ec2210d23bab.bindTooltip(
+                `<div>
+                     Wood St & Augusta Blvd<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbe572ce752dfaf280f506cf90d31cc2 = L.circleMarker(
+                [41.898203, -87.637536],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.674418604651163, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_cbe572ce752dfaf280f506cf90d31cc2.bindTooltip(
+                `<div>
+                     Orleans St & Chestnut St (NEXT Apts)<br>観光・汎用型<br>定員18台<br>朝5時の平均調整: +1.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_87aa9ff53f99294470b9173727de7228 = L.circleMarker(
+                [41.890762, -87.631697],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.674418604651163, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_87aa9ff53f99294470b9173727de7228.bindTooltip(
+                `<div>
+                     LaSalle St & Illinois St<br>住宅街複合型<br>定員31台<br>朝5時の平均調整: -1.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b758a11a2727c7c2630f8a01853d8eb = L.circleMarker(
+                [41.907221, -87.655618],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.674418604651163, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_1b758a11a2727c7c2630f8a01853d8eb.bindTooltip(
+                `<div>
+                     Cherry Ave & Blackhawk St<br>ビジネス街集中型<br>定員15台<br>朝5時の平均調整: -1.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b4a0f2fb021eb6d926bac5c12cf2bf55 = L.circleMarker(
+                [41.87947235235, -87.6256886059],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.674418604651163, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_b4a0f2fb021eb6d926bac5c12cf2bf55.bindTooltip(
+                `<div>
+                     Wabash Ave & Adams St<br>ビジネス街集中型<br>定員36台<br>朝5時の平均調整: -1.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f249d9ed098178862ba4585e652ba23 = L.circleMarker(
+                [41.892592119709725, -87.61728912591934],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.651162790697675, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_0f249d9ed098178862ba4585e652ba23.bindTooltip(
+                `<div>
+                     McClurg Ct & Ohio St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.7台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47151ec3d6495bbb36d894de475e0990 = L.circleMarker(
+                [41.928773, -87.663913],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.627906976744186, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_47151ec3d6495bbb36d894de475e0990.bindTooltip(
+                `<div>
+                     Southport Ave & Wrightwood Ave<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51a740e02514275ee6aef4851750a3e2 = L.circleMarker(
+                [41.9043, -87.62991],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.604651162790698, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_51a740e02514275ee6aef4851750a3e2.bindTooltip(
+                `<div>
+                     Dearborn St & Division St<br>住宅街複合型<br>定員15台<br>朝5時の平均調整: +1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2953aa798aeabe41c948cea07f2c39a6 = L.circleMarker(
+                [41.89962, -87.66841],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5813953488372094, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2953aa798aeabe41c948cea07f2c39a6.bindTooltip(
+                `<div>
+                     Ashland Ave & Augusta Blvd<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9881036eb573a52705e3777e356203e1 = L.circleMarker(
+                [41.906866, -87.626217],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5813953488372094, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_9881036eb573a52705e3777e356203e1.bindTooltip(
+                `<div>
+                     Ritchie Ct & Banks St<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b6bab67ba68a2de9f8e9d4f7e7193678 = L.circleMarker(
+                [41.907066, -87.667252],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.5813953488372094, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_b6bab67ba68a2de9f8e9d4f7e7193678.bindTooltip(
+                `<div>
+                     Ashland Ave & Blackhawk St<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_014c911cf88b7a1e2faf1e6574bfdf51 = L.circleMarker(
+                [41.9007, -87.662607],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.558139534883721, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_014c911cf88b7a1e2faf1e6574bfdf51.bindTooltip(
+                `<div>
+                     Noble St & Milwaukee Ave<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ff82326864da77d920e1bc83ff8fe95 = L.circleMarker(
+                [41.88281, -87.6412],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.558139534883721, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_6ff82326864da77d920e1bc83ff8fe95.bindTooltip(
+                `<div>
+                     Clinton St & Washington Blvd<br>ビジネス街集中型<br>定員42台<br>朝5時の平均調整: -1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09dab397aaf3e77f9e8141e58ca921e2 = L.circleMarker(
+                [41.90230870122, -87.627690528],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.558139534883721, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_09dab397aaf3e77f9e8141e58ca921e2.bindTooltip(
+                `<div>
+                     Rush St & Cedar St<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.6台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1aa7cd9f11db3d3003332799f3a9c3b2 = L.circleMarker(
+                [41.867324, -87.648625],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.534883720930233, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_1aa7cd9f11db3d3003332799f3a9c3b2.bindTooltip(
+                `<div>
+                     Halsted St & Roosevelt Rd<br>ビジネス街集中型<br>定員23台<br>朝5時の平均調整: -1.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f146fa9b59ae1f67151a2e121812158 = L.circleMarker(
+                [41.864059, -87.623727],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.534883720930233, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_6f146fa9b59ae1f67151a2e121812158.bindTooltip(
+                `<div>
+                     Michigan Ave & 14th St<br>観光・汎用型<br>定員30台<br>朝5時の平均調整: +1.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_04bd6c4708b91a1e801fab8e88a19cfb = L.circleMarker(
+                [41.945529, -87.646439],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.511627906976744, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_04bd6c4708b91a1e801fab8e88a19cfb.bindTooltip(
+                `<div>
+                     Broadway & Cornelia Ave<br>観光・汎用型<br>定員24台<br>朝5時の平均調整: +1.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d90ba78081e9c4ae6648388d0ae4e26c = L.circleMarker(
+                [41.874754, -87.649807],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.511627906976744, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_d90ba78081e9c4ae6648388d0ae4e26c.bindTooltip(
+                `<div>
+                     900 W Harrison St<br>ビジネス街集中型<br>定員19台<br>朝5時の平均調整: -1.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a1c9686672879bfba0bce9da7847b9c = L.circleMarker(
+                [41.88549170626906, -87.65228927135468],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.488372093023256, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_3a1c9686672879bfba0bce9da7847b9c.bindTooltip(
+                `<div>
+                     Morgan St & Lake St<br>ビジネス街集中型<br>定員30台<br>朝5時の平均調整: -1.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_955f5e598bb95a17079e19072f56148f = L.circleMarker(
+                [41.867227, -87.625961],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.488372093023256, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_955f5e598bb95a17079e19072f56148f.bindTooltip(
+                `<div>
+                     Wabash Ave & Roosevelt Rd<br>観光・汎用型<br>定員23台<br>朝5時の平均調整: +1.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f4992c5f536f37ec78182c9e9f460c0 = L.circleMarker(
+                [41.875885, -87.640795],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.465116279069767, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_1f4992c5f536f37ec78182c9e9f460c0.bindTooltip(
+                `<div>
+                     Clinton St & Tilden St<br>ビジネス街集中型<br>定員27台<br>朝5時の平均調整: -1.5台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1c9c66b2a73b19f3b832bb6fa0bf7b1b = L.circleMarker(
+                [41.885637, -87.641823],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.441860465116279, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_1c9c66b2a73b19f3b832bb6fa0bf7b1b.bindTooltip(
+                `<div>
+                     Clinton St & Lake St<br>ビジネス街集中型<br>定員23台<br>朝5時の平均調整: -1.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45d8cd1980e83387fa1a336f8d1678c8 = L.circleMarker(
+                [41.88558, -87.64841],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.4186046511627906, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_45d8cd1980e83387fa1a336f8d1678c8.bindTooltip(
+                `<div>
+                     Green St & Lake St <br>住宅街複合型<br>定員11台<br>朝5時の平均調整: -1.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59bd50cea8976fbe48e639186a6c508e = L.circleMarker(
+                [41.7994549, -87.5947779],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.395348837209302, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_59bd50cea8976fbe48e639186a6c508e.bindTooltip(
+                `<div>
+                     Kimbark Ave & 53rd St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.4台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca12f9b197502a308cce29beb80f0090 = L.circleMarker(
+                [41.93132, -87.638742],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.348837209302325, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_ca12f9b197502a308cce29beb80f0090.bindTooltip(
+                `<div>
+                     Stockton Dr & Wrightwood Ave<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7663e8b39fddfd249d575d1bfe4d39a4 = L.circleMarker(
+                [41.90348607004, -87.6433534936],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.348837209302325, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_7663e8b39fddfd249d575d1bfe4d39a4.bindTooltip(
+                `<div>
+                     Larrabee St & Division St<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_579df093c2e2a4fc0f74a1d3e14c683c = L.circleMarker(
+                [41.9543646, -87.6479285],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.302325581395349, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_579df093c2e2a4fc0f74a1d3e14c683c.bindTooltip(
+                `<div>
+                     Pine Grove Ave & Irving Park Rd<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34304ac11c389cd8810ea61c6b6f8133 = L.circleMarker(
+                [41.922167, -87.638888],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.302325581395349, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_34304ac11c389cd8810ea61c6b6f8133.bindTooltip(
+                `<div>
+                     Sedgwick St & Webster Ave<br>観光・汎用型<br>定員24台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9619026dc107673b9a6fc1b1c2529608 = L.circleMarker(
+                [41.921822, -87.64414],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.302325581395349, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_9619026dc107673b9a6fc1b1c2529608.bindTooltip(
+                `<div>
+                     Larrabee St & Webster Ave<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1dc6c075dd9a0402f1f319de8a45d40e = L.circleMarker(
+                [41.8839840647265, -87.6246839761734],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.302325581395349, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_1dc6c075dd9a0402f1f319de8a45d40e.bindTooltip(
+                `<div>
+                     Michigan Ave & Washington St<br>観光・汎用型<br>定員43台<br>朝5時の平均調整: -1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4f804f3e281963c2332a77c7c0d3f4b3 = L.circleMarker(
+                [41.95786652415174, -87.64950513839722],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.27906976744186, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_4f804f3e281963c2332a77c7c0d3f4b3.bindTooltip(
+                `<div>
+                     Clarendon Ave & Gordon Ter<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_466f2eae133e083fc993fb14887f02bc = L.circleMarker(
+                [41.925858, -87.638973],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.27906976744186, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_466f2eae133e083fc993fb14887f02bc.bindTooltip(
+                `<div>
+                     Lakeview Ave & Fullerton Pkwy<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cf316a76062677a46d74e0964c8e58d0 = L.circleMarker(
+                [41.79933626261, -87.6009581145],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2558139534883725, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_cf316a76062677a46d74e0964c8e58d0.bindTooltip(
+                `<div>
+                     Ellis Ave & 53rd St<br>観光・汎用型<br>定員18台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_060da1dabf8d9aec6c9d79251aff3e77 = L.circleMarker(
+                [41.8849659, -87.6768354],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2558139534883725, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_060da1dabf8d9aec6c9d79251aff3e77.bindTooltip(
+                `<div>
+                     Damen Ave & Lake St<br>ビジネス街集中型<br>定員16台<br>朝5時の平均調整: -1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dcfb2f9118a4108abf339580d5b89cc3 = L.circleMarker(
+                [41.890173, -87.626185],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2558139534883725, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_dcfb2f9118a4108abf339580d5b89cc3.bindTooltip(
+                `<div>
+                     Rush St & Hubbard St<br>観光・汎用型<br>定員23台<br>朝5時の平均調整: -1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c557a27fc2676d5e2b56bd43f0ed065 = L.circleMarker(
+                [41.88014, -87.6547],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2558139534883725, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_9c557a27fc2676d5e2b56bd43f0ed065.bindTooltip(
+                `<div>
+                     Aberdeen St & Monroe St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_18ab6434608abec32a5660ad29403b7d = L.circleMarker(
+                [41.91021, -87.6435],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.2558139534883725, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_18ab6434608abec32a5660ad29403b7d.bindTooltip(
+                `<div>
+                     Larrabee St & North Ave<br>観光・汎用型<br>定員20台<br>朝5時の平均調整: +1.3台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_751be15d117493c0ae543612c825f5eb = L.circleMarker(
+                [41.891578, -87.648384],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.232558139534884, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_751be15d117493c0ae543612c825f5eb.bindTooltip(
+                `<div>
+                     Milwaukee Ave & Grand Ave<br>住宅街複合型<br>定員19台<br>朝5時の平均調整: +1.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc2c68253d87b8d15aac7e21bdea0327 = L.circleMarker(
+                [41.929546, -87.643118],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.232558139534884, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_bc2c68253d87b8d15aac7e21bdea0327.bindTooltip(
+                `<div>
+                     Clark St & Wrightwood Ave<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76a6ecf0730900f5d49c23037e5e32b8 = L.circleMarker(
+                [41.882134, -87.625125],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.209302325581396, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_76a6ecf0730900f5d49c23037e5e32b8.bindTooltip(
+                `<div>
+                     Michigan Ave & Madison St<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: -1.2台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_193e1bf04254e94a96667d8abd5c831d = L.circleMarker(
+                [41.79430062054, -87.6014497734],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.116279069767442, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_193e1bf04254e94a96667d8abd5c831d.bindTooltip(
+                `<div>
+                     Ellis Ave & 55th St<br>観光・汎用型<br>定員30台<br>朝5時の平均調整: -1.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_259e05fc8d300a5472e6b80ecb7f3a44 = L.circleMarker(
+                [41.88338, -87.64117],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.116279069767442, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_259e05fc8d300a5472e6b80ecb7f3a44.bindTooltip(
+                `<div>
+                     Clinton St & Washington Blvd 2<br>ビジネス街集中型<br>定員32台<br>朝5時の平均調整: -1.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2e968b92b2880ccb2c51e9a4a93b07b6 = L.circleMarker(
+                [41.898969, -87.629912],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.116279069767442, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2e968b92b2880ccb2c51e9a4a93b07b6.bindTooltip(
+                `<div>
+                     Dearborn Pkwy & Delaware Pl<br>観光・汎用型<br>定員30台<br>朝5時の平均調整: +1.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7f7a0d498df218560a21d56888d6570 = L.circleMarker(
+                [41.92694, -87.64148],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.069767441860465, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_b7f7a0d498df218560a21d56888d6570.bindTooltip(
+                `<div>
+                     Clark St & Arlington Pl<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.1台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5405134bc310dccee2e1bda7a5ee13a5 = L.circleMarker(
+                [41.91643342912655, -87.66674637794495],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.046511627906977, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_5405134bc310dccee2e1bda7a5ee13a5.bindTooltip(
+                `<div>
+                     Elston Ave & Cortland St<br>ビジネス街集中型<br>定員23台<br>朝5時の平均調整: -1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3bf1df6fa09f9b71bd605242ba7582dc = L.circleMarker(
+                [41.795212, -87.580715],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.046511627906977, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_3bf1df6fa09f9b71bd605242ba7582dc.bindTooltip(
+                `<div>
+                     Shore Dr & 55th St<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8fe3ba9b5642fe09a01ab88ff2576560 = L.circleMarker(
+                [41.89637337, -87.66098386],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.046511627906977, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_8fe3ba9b5642fe09a01ab88ff2576560.bindTooltip(
+                `<div>
+                     Eckhart Park<br>観光・汎用型<br>定員19台<br>朝5時の平均調整: +1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2f770e25d9ad6de7f1c4f0955669314 = L.circleMarker(
+                [41.928887, -87.658971],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.046511627906977, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_c2f770e25d9ad6de7f1c4f0955669314.bindTooltip(
+                `<div>
+                     Racine Ave & Wrightwood Ave<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_eff97c3780f203798c2ed5e670591565 = L.circleMarker(
+                [41.89242, -87.66206],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.023255813953488, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_eff97c3780f203798c2ed5e670591565.bindTooltip(
+                `<div>
+                     Noble St & Ohio St<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_caf6b211ad9b39d98d0955d67df35f05 = L.circleMarker(
+                [41.932225, -87.658617],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_caf6b211ad9b39d98d0955d67df35f05.bindTooltip(
+                `<div>
+                     Lincoln Ave & Diversey Pkwy<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2783874512b3340cabebc71e98051bd1 = L.circleMarker(
+                [41.89102331025185, -87.63547986745834],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_2783874512b3340cabebc71e98051bd1.bindTooltip(
+                `<div>
+                     Franklin St & Illinois St<br>観光・汎用型<br>定員16台<br>朝5時の平均調整: +1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4ff38928a604d9892b35bb53180dc1b0 = L.circleMarker(
+                [41.92459, -87.72785],
+                {"bubblingMouseEvents": true, "color": "#1971c2", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#1971c2", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_4ff38928a604d9892b35bb53180dc1b0.bindTooltip(
+                `<div>
+                     Keystone Ave & Fullerton Ave<br>ビジネス街集中型<br>定員11台<br>朝5時の平均調整: -1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec316e835d087bc07691ce8c86a82bdc = L.circleMarker(
+                [41.85761755293753, -87.61941075325012],
+                {"bubblingMouseEvents": true, "color": "#e03131", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e03131", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5.0, "stroke": true, "weight": 1}
+            ).addTo(map_55cffda95fe411ad316eddcb4603d007);
+        
+    
+            circle_marker_ec316e835d087bc07691ce8c86a82bdc.bindTooltip(
+                `<div>
+                     Calumet Ave & 18th St<br>観光・汎用型<br>定員15台<br>朝5時の平均調整: +1.0台
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

@@ -22,7 +22,7 @@
 <body>
 <main>
   <h1>Divvy Bike-Share Analysis — Interactive Maps</h1>
-  <p class="lead">Chicago Divvy（2025年5月〜2026年4月）の利用データから作成した3つの地図です。マーカーにカーソルを合わせると詳細が表示されます。</p>
+  <p class="lead">Chicago Divvy（2025年5月〜2026年4月）の利用データから作成した4つの地図です。マーカーにカーソルを合わせると詳細が表示されます。</p>
 
   <a class="card" href="maps/station_cluster_map.html">
     <h2>ステーションのクラスタ分布</h2>
@@ -35,6 +35,11 @@
   <a class="card" href="maps/rebalancing_priority_map.html">
     <h2>再配置優先度マップ</h2>
     <p>純流量 × log(総利用件数) によるスコア。赤=補充が必要（流出超）、青=回収が必要（流入超）、円の大きさ=優先度。</p>
+  </a>
+
+  <a class="card" href="maps/morning_positioning_plan.html">
+    <h2>平日朝5時の事前配置プラン（続編）</h2>
+    <p>需要予測＋最適配分が出した、平日朝5時の調整量の平均。赤=補充（＋台）、青=回収（−台）、円の大きさ=台数。</p>
   </a>
 
   <footer>解説・分析コードは <a href="../">リポジトリの README</a> を参照してください。</footer>
