@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_fea93adf927ea729bbacc39464410330 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+</head>
+<body>
+    
+    
+<div style="position:fixed;bottom:30px;left:30px;
+     z-index:1000;background:white;padding:12px;
+     border:2px solid grey;border-radius:8px;font-size:13px;">
+  <b>ODフロー（上位50ペア）</b><br>
+  矢印の太さ ∝ 利用件数<br><br>
+  <span style="color:#ef4444;">●</span> 通勤特化型<br>
+  <span style="color:#f97316;">●</span> 通勤＋レジャー混在型<br>
+  <span style="color:#3b82f6;">●</span> 標準型
+</div>
+    
+            <div class="folium-map" id="map_fea93adf927ea729bbacc39464410330" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_fea93adf927ea729bbacc39464410330 = L.map(
+                "map_fea93adf927ea729bbacc39464410330",
+                {
+                    center: [41.88, -87.63],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9a6080c625596b2be048bc169575437f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9a6080c625596b2be048bc169575437f.addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8855ff007c5f9262cd945b1c1a0e7fe8 = L.polyline.antPath(
+              [[41.78509861923507, -87.60107369058176], [41.79430062054, -87.6014497734]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 8.0,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8855ff007c5f9262cd945b1c1a0e7fe8.bindTooltip(
+                `<div>
+                     Ellis Ave & 60th St<br>→ Ellis Ave & 55th St<br>利用件数：4,112
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_da4a1d829c9b6b1d0beb05de4ce10244 = L.polyline.antPath(
+              [[41.794300682170814, -87.60144949727282], [41.78509714636, -87.6010727606]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 7.656400384985563,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_da4a1d829c9b6b1d0beb05de4ce10244.bindTooltip(
+                `<div>
+                     Ellis Ave & 55th St<br>→ Ellis Ave & 60th St<br>利用件数：3,959
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_42d45a73cd2be2ac68a7b7e692f23d4d = L.polyline.antPath(
+              [[41.880959691112935, -87.6167436250471], [41.892278, -87.612043]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 6.7760667308309275,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_42d45a73cd2be2ac68a7b7e692f23d4d.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe<br>→ Navy Pier<br>利用件数：3,567
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_8fad83a092e519fe24c11d88b48d4109 = L.polyline.antPath(
+              [[41.78509861923507, -87.60107369058176], [41.7914780030502, -87.59986049230454]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 5.803657362848893,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8fad83a092e519fe24c11d88b48d4109.bindTooltip(
+                `<div>
+                     Ellis Ave & 60th St<br>→ University Ave & 57th St<br>利用件数：3,134
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_2c09e5bd7530e69749cdd18c9acf5c9f = L.polyline.antPath(
+              [[41.79147791762631, -87.59986232455897], [41.78509714636, -87.6010727606]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 5.522938723131216,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_2c09e5bd7530e69749cdd18c9acf5c9f.bindTooltip(
+                `<div>
+                     University Ave & 57th St<br>→ Ellis Ave & 60th St<br>利用件数：3,009
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_8786af1837d08576deb79961e775f7b6 = L.polyline.antPath(
+              [[41.86722726622213, -87.61536352494528], [41.880958, -87.616743]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 3.562399743342958,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8786af1837d08576deb79961e775f7b6.bindTooltip(
+                `<div>
+                     Shedd Aquarium<br>→ DuSable Lake Shore Dr & Monroe<br>利用件数：2,136
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_69aea69185191009b56f95ae792d3bd7 = L.polyline.antPath(
+              [[41.89227861789163, -87.61204395329338], [41.880958, -87.616743]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 3.1199871671478987,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_69aea69185191009b56f95ae792d3bd7.bindTooltip(
+                `<div>
+                     Navy Pier<br>→ DuSable Lake Shore Dr & Monroe<br>利用件数：1,939
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_171c26c918cfcbbce9d4c7b3afedbd83 = L.polyline.antPath(
+              [[41.79147791762631, -87.59986232455897], [41.7994549, -87.5947779]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 3.0705806865575873,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_171c26c918cfcbbce9d4c7b3afedbd83.bindTooltip(
+                `<div>
+                     University Ave & 57th St<br>→ Kimbark Ave & 53rd St<br>利用件数：1,917
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_a3bffb8e3037f8530e5afd7bc9fcc30e = L.polyline.antPath(
+              [[42.058239054458966, -87.67743345889798], [42.050491, -87.677821]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.911132499197947,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_a3bffb8e3037f8530e5afd7bc9fcc30e.bindTooltip(
+                `<div>
+                     Sheridan Rd & Noyes St (NU)<br>→ Chicago Ave & Sheridan Rd<br>利用件数：1,846
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_bf82d9b60551f72d488a214947fe3c54 = L.polyline.antPath(
+              [[41.880959691112935, -87.6167436250471], [41.892278003762684, -87.61204300208513]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.8954122553737567,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_bf82d9b60551f72d488a214947fe3c54.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe<br>→ Streeter Dr & Grand Ave<br>利用件数：1,839
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_eea0dbeee1eda1cc7b23c7b26d7af950 = L.polyline.antPath(
+              [[42.05049090975958, -87.67782119053412], [42.05823899999999, -87.677432]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.870709015078601,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_eea0dbeee1eda1cc7b23c7b26d7af950.bindTooltip(
+                `<div>
+                     Chicago Ave & Sheridan Rd<br>→ Sheridan Rd & Noyes St (NU)<br>利用件数：1,828
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_d08081126228bbbf870e8c954be6d441 = L.polyline.antPath(
+              [[41.787878101909094, -87.59046394103693], [41.7914780030502, -87.59986049230454]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.8280397818415146,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_d08081126228bbbf870e8c954be6d441.bindTooltip(
+                `<div>
+                     Blackstone Ave & 59th St<br>→ University Ave & 57th St<br>利用件数：1,809
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_a826d4f77efebcda20faf8c49afec0c2 = L.polyline.antPath(
+              [[41.880959691112935, -87.6167436250471], [41.867225962061816, -87.61535540423861]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.8257940327237727,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_a826d4f77efebcda20faf8c49afec0c2.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe<br>→ Shedd Aquarium<br>利用件数：1,808
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_1e92192dac22f669addc8ba75e45a8d3 = L.polyline.antPath(
+              [[41.880959691112935, -87.6167436250471], [41.886975994244246, -87.6128129994983]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.7539300609560478,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_1e92192dac22f669addc8ba75e45a8d3.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe<br>→ Dusable Harbor<br>利用件数：1,776
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_e1c1063aa56ea03dcd1674b88d2c8d19 = L.polyline.antPath(
+              [[41.79945687695859, -87.59477689895927], [41.7914780030502, -87.59986049230454]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.7090150786012193,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_e1c1063aa56ea03dcd1674b88d2c8d19.bindTooltip(
+                `<div>
+                     Kimbark Ave & 53rd St<br>→ University Ave & 57th St<br>利用件数：1,756
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_090e17cc321cc04266dae5ecf17d6b13 = L.polyline.antPath(
+              [[41.79147791762631, -87.59986232455897], [41.787877, -87.590461]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 2.446262431825473,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_090e17cc321cc04266dae5ecf17d6b13.bindTooltip(
+                `<div>
+                     University Ave & 57th St<br>→ Blackstone Ave & 59th St<br>利用件数：1,639
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_bd8b566b06a571b19634552c5e252695 = L.polyline.antPath(
+              [[41.89227861789163, -87.61204395329338], [41.911722, -87.626804]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.376644209175489,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_bd8b566b06a571b19634552c5e252695.bindTooltip(
+                `<div>
+                     Navy Pier<br>→ DuSable Lake Shore Dr & North <br>利用件数：1,608
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_9d9555c27476fec3fbffdace1819d900 = L.polyline.antPath(
+              [[41.794300682170814, -87.60144949727282], [41.7994549, -87.5947779]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.3339749759384025,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_9d9555c27476fec3fbffdace1819d900.bindTooltip(
+                `<div>
+                     Ellis Ave & 55th St<br>→ Kimbark Ave & 53rd St<br>利用件数：1,589
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_f766fa01a084cf7a405bf046d290001a = L.polyline.antPath(
+              [[41.89227861789163, -87.61204395329338], [41.926277, -87.630834]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.273339749759384,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_f766fa01a084cf7a405bf046d290001a.bindTooltip(
+                `<div>
+                     Navy Pier<br>→ Theater on the Lake<br>利用件数：1,562
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_c9c92362e6db74169c4c9ea96ec67b6b = L.polyline.antPath(
+              [[41.79147791762631, -87.59986232455897], [41.79161, -87.58748]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 2.2014757779916585,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_c9c92362e6db74169c4c9ea96ec67b6b.bindTooltip(
+                `<div>
+                     University Ave & 57th St<br>→ Lake Park Ave & 56th St<br>利用件数：1,530
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_8c51db9083c166d9e74fc664b902be10 = L.polyline.antPath(
+              [[41.87222999741746, -87.66136276312703], [41.871737, -87.65103]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.1543150465190886,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8c51db9083c166d9e74fc664b902be10.bindTooltip(
+                `<div>
+                     Loomis St & Lexington St<br>→ Morgan St & Polk St<br>利用件数：1,509
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_397327b34192b23d143db83493aa2a21 = L.polyline.antPath(
+              [[41.79945687695859, -87.59477689895927], [41.79430062054, -87.6014497734]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 2.111645813282002,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_397327b34192b23d143db83493aa2a21.bindTooltip(
+                `<div>
+                     Kimbark Ave & 53rd St<br>→ Ellis Ave & 55th St<br>利用件数：1,490
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_5fe744da352dfc6888c5f4bd3c36fac7 = L.polyline.antPath(
+              [[41.87174049902192, -87.65102978236764], [41.87222873224032, -87.66136385500431]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 1.8870709015078602,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_5fe744da352dfc6888c5f4bd3c36fac7.bindTooltip(
+                `<div>
+                     Morgan St & Polk St<br>→ Loomis St & Lexington St<br>利用件数：1,390
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_8f932a2edd416a36289c8efd1e7b409b = L.polyline.antPath(
+              [[41.886975275017626, -87.61281346291112], [41.892278, -87.612043]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.8196984279756176,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8f932a2edd416a36289c8efd1e7b409b.bindTooltip(
+                `<div>
+                     Dusable Harbor<br>→ Navy Pier<br>利用件数：1,360
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_8fdfba8d8c1715f1a82a2958eaacac96 = L.polyline.antPath(
+              [[41.89227861789163, -87.61204395329338], [41.881031699999994, -87.62408432]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.7815206929740133,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8fdfba8d8c1715f1a82a2958eaacac96.bindTooltip(
+                `<div>
+                     Navy Pier<br>→ Millennium Park<br>利用件数：1,343
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_0b889384a5daf85a17d2d866fc6e50e8 = L.polyline.antPath(
+              [[41.900960864927306, -87.6237757184574], [41.926277, -87.630834]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.772537696503048,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_0b889384a5daf85a17d2d866fc6e50e8.bindTooltip(
+                `<div>
+                     Michigan Ave & Oak St<br>→ Theater on the Lake<br>利用件数：1,339
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_6db15d455c65721f14d0231f63b1c8e2 = L.polyline.antPath(
+              [[42.04821475640891, -87.68348494719478], [42.05823899999999, -87.677432]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.6580044914982355,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_6db15d455c65721f14d0231f63b1c8e2.bindTooltip(
+                `<div>
+                     Benson Ave & Church St<br>→ Sheridan Rd & Noyes St (NU)<br>利用件数：1,288
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_a2934fafe0cc40a35a07ac6a443a52b6 = L.polyline.antPath(
+              [[41.86722726622213, -87.61536352494528], [41.892278, -87.612043]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.6490214950272697,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_a2934fafe0cc40a35a07ac6a443a52b6.bindTooltip(
+                `<div>
+                     Shedd Aquarium<br>→ Navy Pier<br>利用件数：1,284
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_98cb992c04d376eca78cca307287a6a8 = L.polyline.antPath(
+              [[42.058239054458966, -87.67743345889798], [42.048214, -87.683485]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.6422842476740456,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_98cb992c04d376eca78cca307287a6a8.bindTooltip(
+                `<div>
+                     Sheridan Rd & Noyes St (NU)<br>→ Benson Ave & Church St<br>利用件数：1,281
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_7a3f7b2340062831f8e6bfd86234a722 = L.polyline.antPath(
+              [[41.89227861789163, -87.61204395329338], [41.90096039094037, -87.62377664125609]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.6422842476740456,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_7a3f7b2340062831f8e6bfd86234a722.bindTooltip(
+                `<div>
+                     Navy Pier<br>→ Michigan Ave & Oak St<br>利用件数：1,281
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_fa279e49a25e5fb346f14d2e95e7601b = L.polyline.antPath(
+              [[41.791609945682396, -87.58747885678464], [41.7914780030502, -87.59986049230454]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.5794032723772857,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_fa279e49a25e5fb346f14d2e95e7601b.bindTooltip(
+                `<div>
+                     Lake Park Ave & 56th St<br>→ University Ave & 57th St<br>利用件数：1,253
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_2a5ad6805ef4b8d25024d4d148c52f93 = L.polyline.antPath(
+              [[41.886975275017626, -87.61281346291112], [41.880958, -87.616743]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.574911774141803,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_2a5ad6805ef4b8d25024d4d148c52f93.bindTooltip(
+                `<div>
+                     Dusable Harbor<br>→ DuSable Lake Shore Dr & Monroe<br>利用件数：1,251
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_c1d557f02c61cd032c01783e05aeda00 = L.polyline.antPath(
+              [[41.925616352228296, -87.65365868420272], [41.92533, -87.6658]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.521013795316009,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_c1d557f02c61cd032c01783e05aeda00.bindTooltip(
+                `<div>
+                     Sheffield Ave & Fullerton Ave<br>→ Greenview Ave & Fullerton Ave<br>利用件数：1,227
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_103c6ca87bb7ac73cac1722c3c851c22 = L.polyline.antPath(
+              [[41.91172227508728, -87.62680403851154], [41.892278, -87.612043]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.386268848251524,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_103c6ca87bb7ac73cac1722c3c851c22.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & North <br>→ Navy Pier<br>利用件数：1,167
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_8e649a18f32ea24004943f3b273b9f76 = L.polyline.antPath(
+              [[41.92627660731382, -87.63083510957182], [41.892278, -87.612043]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.3615656079563683,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_8e649a18f32ea24004943f3b273b9f76.bindTooltip(
+                `<div>
+                     Theater on the Lake<br>→ Navy Pier<br>利用件数：1,156
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_0f0b88f5da7897acb379aa3c760d4b6c = L.polyline.antPath(
+              [[41.900960864927306, -87.6237757184574], [41.892278, -87.612043]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.26948989412897,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_0f0b88f5da7897acb379aa3c760d4b6c.bindTooltip(
+                `<div>
+                     Michigan Ave & Oak St<br>→ Navy Pier<br>利用件数：1,115
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_05788a408e187cadc621024eea5c9d6c = L.polyline.antPath(
+              [[41.925616352228296, -87.65365868420272], [41.928773, -87.663913]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.2358036573628488,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_05788a408e187cadc621024eea5c9d6c.bindTooltip(
+                `<div>
+                     Sheffield Ave & Fullerton Ave<br>→ Southport Ave & Wrightwood Ave<br>利用件数：1,100
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_ae04700a8402a6f335cf84adbc83bf88 = L.polyline.antPath(
+              [[41.86722726622213, -87.61536352494528], [41.881031699999994, -87.62408432]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.2245749117741418,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_ae04700a8402a6f335cf84adbc83bf88.bindTooltip(
+                `<div>
+                     Shedd Aquarium<br>→ Millennium Park<br>利用件数：1,095
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_d2160b89b47de132ef9482ca14684de8 = L.polyline.antPath(
+              [[41.87222999741746, -87.66136276312703], [41.871262, -87.673688]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.2223291626564003,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_d2160b89b47de132ef9482ca14684de8.bindTooltip(
+                `<div>
+                     Loomis St & Lexington St<br>→ Wolcott Ave & Polk St<br>利用件数：1,094
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_03c9dd02cc0a1799b6bc61ebdeb595b2 = L.polyline.antPath(
+              [[41.881033582980685, -87.62408466664697], [41.892278, -87.612043]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.1684311838306063,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_03c9dd02cc0a1799b6bc61ebdeb595b2.bindTooltip(
+                `<div>
+                     Millennium Park<br>→ Navy Pier<br>利用件数：1,070
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_7f95131c9ff2f5b38546c01fe4594603 = L.polyline.antPath(
+              [[41.880959691112935, -87.6167436250471], [41.911722, -87.626804]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.1212704523580366,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_7f95131c9ff2f5b38546c01fe4594603.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe<br>→ DuSable Lake Shore Dr & North <br>利用件数：1,049
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_cb39b0579783bb5135159e7da2997088 = L.polyline.antPath(
+              [[41.892278137088496, -87.61204328690162], [41.880958, -87.616743]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.112287455887071,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_cb39b0579783bb5135159e7da2997088.bindTooltip(
+                `<div>
+                     Streeter Dr & Grand Ave<br>→ DuSable Lake Shore Dr & Monroe<br>利用件数：1,045
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_bc557c14c8de73d98fee355db1b0bebb = L.polyline.antPath(
+              [[41.880959691112935, -87.6167436250471], [41.90096039094037, -87.62377664125609]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.0988129611806223,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_bc557c14c8de73d98fee355db1b0bebb.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe<br>→ Michigan Ave & Oak St<br>利用件数：1,039
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_3d7fdb816338fa5b03777b88321929a5 = L.polyline.antPath(
+              [[41.87126304803221, -87.67368853077895], [41.87222873224032, -87.66136385500431]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 1.0965672120628809,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_3d7fdb816338fa5b03777b88321929a5.bindTooltip(
+                `<div>
+                     Wolcott Ave & Polk St<br>→ Loomis St & Lexington St<br>利用件数：1,038
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_b58a6fd1a96fb6df8a99ead87a2e2ff8 = L.polyline.antPath(
+              [[41.90321892500638, -87.63433816681982], [41.91213299999999, -87.634656]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.0763554700032083,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_b58a6fd1a96fb6df8a99ead87a2e2ff8.bindTooltip(
+                `<div>
+                     Wells St & Elm St<br>→ Wells St & Concord Ln<br>利用件数：1,029
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_c4cae82e6f12d9d9b97822a2720346df = L.polyline.antPath(
+              [[41.79147791762631, -87.59986232455897], [41.79933626261, -87.6009581145]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 1.069618222649984,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_c4cae82e6f12d9d9b97822a2720346df.bindTooltip(
+                `<div>
+                     University Ave & 57th St<br>→ Ellis Ave & 53rd St<br>利用件数：1,026
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_cba6cd6827fb9b5d6e2237bd1ed24f82 = L.polyline.antPath(
+              [[41.834744811612445, -87.6179637645855], [41.834734, -87.625813]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.0606352261790182,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_cba6cd6827fb9b5d6e2237bd1ed24f82.bindTooltip(
+                `<div>
+                     Calumet Ave & 33rd St<br>→ State St & 33rd St<br>利用件数：1,022
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_31839a99dc0521e7370e3cd9fd0c93bd = L.polyline.antPath(
+              [[41.96844534854053, -87.67422626785142], [41.97334764047304, -87.6678554713726]],
+              {
+  "stroke": true,
+  "color": "#ef4444",
+  "weight": 1.0381777350016042,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#ef4444",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_31839a99dc0521e7370e3cd9fd0c93bd.bindTooltip(
+                `<div>
+                     Ravenswood Ave & Lawrence Ave<br>→ Clark St & Winnemac Ave<br>利用件数：1,012
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_16caf52f85776b80dbbdcb363c5e4f52 = L.polyline.antPath(
+              [[41.8727705424682, -87.62398027217779], [41.881031699999994, -87.62408432]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.0247032402951557,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_16caf52f85776b80dbbdcb363c5e4f52.bindTooltip(
+                `<div>
+                     Michigan Ave & 8th St<br>→ Millennium Park<br>利用件数：1,006
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_e52e29feddc833613cc1dd3999957e1f = L.polyline.antPath(
+              [[41.880959691112935, -87.6167436250471], [41.866095, -87.60726700000001]],
+              {
+  "stroke": true,
+  "color": "#3b82f6",
+  "weight": 1.0,
+  "opacity": 0.7,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#3b82f6",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            ant_path_e52e29feddc833613cc1dd3999957e1f.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe<br>→ Adler Planetarium<br>利用件数：995
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4d02756773a79438716a67040af3ca0 = L.circleMarker(
+                [41.86609584247681, -87.60726862521021],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_d4d02756773a79438716a67040af3ca0.bindTooltip(
+                `<div>
+                     Adler Planetarium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7df0c31be8c1ab65d11aef521a7d06f9 = L.circleMarker(
+                [42.04821475640891, -87.68348494719478],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_7df0c31be8c1ab65d11aef521a7d06f9.bindTooltip(
+                `<div>
+                     Benson Ave & Church St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32cf4360131573dde10beda4e9cb4c41 = L.circleMarker(
+                [41.787878101909094, -87.59046394103693],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_32cf4360131573dde10beda4e9cb4c41.bindTooltip(
+                `<div>
+                     Blackstone Ave & 59th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cdf37f9373a25f1dd6481655b529e2ec = L.circleMarker(
+                [41.834744811612445, -87.6179637645855],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_cdf37f9373a25f1dd6481655b529e2ec.bindTooltip(
+                `<div>
+                     Calumet Ave & 33rd St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f88419089d94fc7f9475d0bb4969f435 = L.circleMarker(
+                [42.05049090975958, -87.67782119053412],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_f88419089d94fc7f9475d0bb4969f435.bindTooltip(
+                `<div>
+                     Chicago Ave & Sheridan Rd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ea61231762b19740bf5a92371c1c644 = L.circleMarker(
+                [41.973347495661486, -87.66785463956137],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_1ea61231762b19740bf5a92371c1c644.bindTooltip(
+                `<div>
+                     Clark St & Winnemac Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4e24f0d6e17249cf94608d4c955b5fd7 = L.circleMarker(
+                [41.880959691112935, -87.6167436250471],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_4e24f0d6e17249cf94608d4c955b5fd7.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & Monroe St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8761ef98dc0fb93ca2ec5304fa2f80df = L.circleMarker(
+                [41.91172227508728, -87.62680403851154],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_8761ef98dc0fb93ca2ec5304fa2f80df.bindTooltip(
+                `<div>
+                     DuSable Lake Shore Dr & North Blvd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97af3338d7c4cd408114d57500be527e = L.circleMarker(
+                [41.886975275017626, -87.61281346291112],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_97af3338d7c4cd408114d57500be527e.bindTooltip(
+                `<div>
+                     Dusable Harbor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eaacc9e06de247f9a5dacecbe830a84 = L.circleMarker(
+                [41.79933699785105, -87.60095961209986],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_3eaacc9e06de247f9a5dacecbe830a84.bindTooltip(
+                `<div>
+                     Ellis Ave & 53rd St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9da0f8327965b1f559364481f43b491b = L.circleMarker(
+                [41.794300682170814, -87.60144949727282],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_9da0f8327965b1f559364481f43b491b.bindTooltip(
+                `<div>
+                     Ellis Ave & 55th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebf90fb24ebe5174d79babe93fdeef0c = L.circleMarker(
+                [41.78509861923507, -87.60107369058176],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_ebf90fb24ebe5174d79babe93fdeef0c.bindTooltip(
+                `<div>
+                     Ellis Ave & 60th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dae076ae150cc0ac56ddf3e2ee9911d6 = L.circleMarker(
+                [41.92533187621219, -87.66580148126927],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_dae076ae150cc0ac56ddf3e2ee9911d6.bindTooltip(
+                `<div>
+                     Greenview Ave & Fullerton Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_beeaa86a2ee349f1ff5d07b46fb78867 = L.circleMarker(
+                [41.79945687695859, -87.59477689895927],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_beeaa86a2ee349f1ff5d07b46fb78867.bindTooltip(
+                `<div>
+                     Kimbark Ave & 53rd St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_31936057847ce826db09a1c45c1d6ee6 = L.circleMarker(
+                [41.791609945682396, -87.58747885678464],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_31936057847ce826db09a1c45c1d6ee6.bindTooltip(
+                `<div>
+                     Lake Park Ave & 56th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0646daa26c9daca14ed9421ace641bec = L.circleMarker(
+                [41.87222999741746, -87.66136276312703],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_0646daa26c9daca14ed9421ace641bec.bindTooltip(
+                `<div>
+                     Loomis St & Lexington St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8e93e6011ff633e3d22f3065379ce88 = L.circleMarker(
+                [41.8727705424682, -87.62398027217779],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_c8e93e6011ff633e3d22f3065379ce88.bindTooltip(
+                `<div>
+                     Michigan Ave & 8th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05424440779ed564089cbf191fc11d3c = L.circleMarker(
+                [41.900960864927306, -87.6237757184574],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_05424440779ed564089cbf191fc11d3c.bindTooltip(
+                `<div>
+                     Michigan Ave & Oak St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_886e018ccebbb963c9368464fe7881f4 = L.circleMarker(
+                [41.881033582980685, -87.62408466664697],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_886e018ccebbb963c9368464fe7881f4.bindTooltip(
+                `<div>
+                     Millennium Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e0c23a968c3f19cdd4a2cf5d2164a498 = L.circleMarker(
+                [41.87174049902192, -87.65102978236764],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_e0c23a968c3f19cdd4a2cf5d2164a498.bindTooltip(
+                `<div>
+                     Morgan St & Polk St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_24847a9cf8882ca58d265b2fa105a82a = L.circleMarker(
+                [41.89227861789163, -87.61204395329338],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_24847a9cf8882ca58d265b2fa105a82a.bindTooltip(
+                `<div>
+                     Navy Pier
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37388e687072039f076e0d9634678a2c = L.circleMarker(
+                [41.96844534854053, -87.67422626785142],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_37388e687072039f076e0d9634678a2c.bindTooltip(
+                `<div>
+                     Ravenswood Ave & Lawrence Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9670bae5462b83f1026975dbdfe0a156 = L.circleMarker(
+                [41.86722726622213, -87.61536352494528],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_9670bae5462b83f1026975dbdfe0a156.bindTooltip(
+                `<div>
+                     Shedd Aquarium
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7cc4ffd14a8a8103348f377913a3bbc7 = L.circleMarker(
+                [41.925616352228296, -87.65365868420272],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_7cc4ffd14a8a8103348f377913a3bbc7.bindTooltip(
+                `<div>
+                     Sheffield Ave & Fullerton Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a0104fceae600a63b4050a1721a00f17 = L.circleMarker(
+                [42.058239054458966, -87.67743345889798],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_a0104fceae600a63b4050a1721a00f17.bindTooltip(
+                `<div>
+                     Sheridan Rd & Noyes St (NU)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_02dc52377dc9fe4a77ca402c23b8c4ed = L.circleMarker(
+                [41.92876481328741, -87.663908071989],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_02dc52377dc9fe4a77ca402c23b8c4ed.bindTooltip(
+                `<div>
+                     Southport Ave & Wrightwood Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b12f0963ed2edcd83cf119a14a479f62 = L.circleMarker(
+                [41.83473377120238, -87.62581299746469],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_b12f0963ed2edcd83cf119a14a479f62.bindTooltip(
+                `<div>
+                     State St & 33rd St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2f39426d081563b23fc7b62e074ba898 = L.circleMarker(
+                [41.892278137088496, -87.61204328690162],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_2f39426d081563b23fc7b62e074ba898.bindTooltip(
+                `<div>
+                     Streeter Dr & Grand Ave
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09c52c952057ef32e122d60322145113 = L.circleMarker(
+                [41.92627660731382, -87.63083510957182],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_09c52c952057ef32e122d60322145113.bindTooltip(
+                `<div>
+                     Theater on the Lake
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a36d0d50d5f3a2fffa56a9f12965232 = L.circleMarker(
+                [41.79147791762631, -87.59986232455897],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_1a36d0d50d5f3a2fffa56a9f12965232.bindTooltip(
+                `<div>
+                     University Ave & 57th St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_677a3ae4fca4710ca69fed6ea5e75d7c = L.circleMarker(
+                [41.91213088293721, -87.63465752120881],
+                {"bubblingMouseEvents": true, "color": "#f97316", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97316", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_677a3ae4fca4710ca69fed6ea5e75d7c.bindTooltip(
+                `<div>
+                     Wells St & Concord Ln
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e3fcc42274fa5d55e40655b415bf6feb = L.circleMarker(
+                [41.90321892500638, -87.63433816681982],
+                {"bubblingMouseEvents": true, "color": "#3b82f6", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#3b82f6", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_e3fcc42274fa5d55e40655b415bf6feb.bindTooltip(
+                `<div>
+                     Wells St & Elm St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f7f04e486a9fb468bedb3f3b07ab5fb = L.circleMarker(
+                [41.87126304803221, -87.67368853077895],
+                {"bubblingMouseEvents": true, "color": "#ef4444", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ef4444", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_fea93adf927ea729bbacc39464410330);
+        
+    
+            circle_marker_5f7f04e486a9fb468bedb3f3b07ab5fb.bindTooltip(
+                `<div>
+                     Wolcott Ave & Polk St
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

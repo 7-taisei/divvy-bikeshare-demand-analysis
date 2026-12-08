@@ -1,0 +1,10 @@
+pandas
+numpy
+requests
+holidays
+scikit-learn
+matplotlib
+seaborn
+folium
+japanize-matplotlib  # Python 3.12+ では動かない場合あり。その場合は matplotlib-fontja を使用
+jupyterlab

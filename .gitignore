@@ -1,0 +1,14 @@
+# Raw / processed data (download separately, see data/README.md)
+data/raw/
+data/processed/
+*.csv
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# OS
+.DS_Store
+Thumbs.db
