@@ -3,6 +3,7 @@
 
 > **想定読者**：国内のポート型シェアサイクル・電動マイクロモビリティ事業者の経営・事業企画・オペレーション責任者。
 > **位置づけ**：シカゴ（Divvy）の公開データによる分析結果から、事業への示唆と検証計画を提案するものです。**金額はすべて仮置きの前提**であり、自社データで置き換えて使う想定です（前提は第 4 章に明記）。シカゴの結果がそのまま日本の事業に当てはまるとは主張していません（第 6 章）。
+> **続編：[事業計画と提言（BUSINESS_PLAN.md）](BUSINESS_PLAN.md)**（立ち上げ計画・採算ライン・Go/No-Go 基準・経営への依頼事項）
 > 根拠：[`notebooks/01`](notebooks/01_divvy_bikeshare_analysis.ipynb)（現状分析）／[`02`](notebooks/02_demand_forecast_and_rebalancing.ipynb)（予測→再配置）／[`03`](notebooks/03_factor_analysis.ipynb)（要因分析）／[`src/business_case.py`](src/business_case.py)（本書の数値の再現）
 
 ---

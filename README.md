@@ -129,6 +129,12 @@
 - そこで、①機会損失の**見える化（Phase 0）**、②**効果の大きい駅・時間帯への絞り込み**と、バッテリー交換の巡回への**相乗り**、③同じ予測基盤を**人員・車両計画**、**キャンパス連動のポート運用**、**利用者区分別の需要づくり**・イベント対応にも使う、という段階導入を提案。
 - 金額はすべて仮置き（自社データで置き換える前提）。判断基準（Go/No-Go）と A/B 試験の設計も記載。
 
+### 事業計画と提言：[**BUSINESS_PLAN.md**](BUSINESS_PLAN.md)
+
+- **勝ち筋は「売上増」ではなく「同じサービス品質を、より少ない再配置で」**：同じ機会損失の削減率に必要な再配置台数が、過去平均ベースより **27〜38% 少ない**（シミュレーション）。再配置費がランニングコストの 3〜4 割を占める（国土交通省資料、2019 年調査）ので、運営費の約 3〜15% の削減に相当。
+- **採算ライン**：内製（仮置き 3,300 万円/年）が成立するのは、**年間の再配置費が約 1.3 億円以上（削減 25%）〜3.3 億円以上（削減 10%）**。小規模事業者は外部サービス／共同利用が現実的。
+- 提言：①コスト削減の道具として投資判断 ②Phase 0（30 日の実測）から小さく開始 ③需要上位ポートの大型化・充電装置と組み合わせる ④90 日の Go/No-Go 基準を事前に合意 ⑤偏りを均すだけのルールの拡大や台数だけを増やす運用はしない。
+
 ## データと前処理
 
 | データ | 内容 | 入手 |
@@ -167,8 +173,10 @@
 │   ├── prepare_data.py                        # 続編用のデータ整形（駅×時間帯の出発/到着、分単位イベント、時間別気象）
 │   ├── rebal.py                               # 特徴量・予算つき最適配分
 │   ├── prepare_factor_data.py                 # 続編2用のデータ整形（利用者区分・キャンパス周辺・拡張気象）
-│   └── business_case.py                       # 事業提案書の数値（ユニットエコノミクス）の再現
+│   ├── business_case.py                       # 事業提案書の数値（ユニットエコノミクス）の再現
+│   └── business_plan_model.py                 # 事業計画の数値（同品質あたりの再配置台数・内製の採算ライン）の再現
 ├── BUSINESS_PROPOSAL.md                       # 事業提案書
+├── BUSINESS_PLAN.md                           # 事業計画と提言
 ├── images/                                    # ノートブックから書き出した図
 ├── docs/                                      # GitHub Pages（インタラクティブ地図）と朝の配置プランCSV
 ├── data/README.md                             # データの取得方法
@@ -226,6 +234,8 @@ The motivation comes from my own daily use of Japan's LUUP e-bike/e-scooter shar
 **Follow-up — from diagnosis to a solution** (`notebooks/02_demand_forecast_and_rebalancing.ipynb`): a LightGBM station×hour demand forecast feeds a budgeted allocation (convex expected-loss per station, solved greedily) and is evaluated by replaying the real trip log of Mar–Apr 2026 (held out). With ~1,000 bike-handlings per day in three rounds (05:00 / 11:00 / 16:00, chosen on a validation month) the simulated lost demand (failed rentals + failed returns) falls by **56%** (from ~242/day) and by 62% at 2,000; a historical-average forecast achieves 48%, a perfect forecast 81%. Gains concentrate in the morning business-district stations (−71%); the 18:00 evening peak improves only modestly (13.6 → 11.1 per day) and remains unsolved. This is a **simulation** under stated assumptions (50% morning reset, current dock capacities from the public GBFS feed, perfect weather forecast, no conservation of bikes between pick-ups and drop-offs, no truck routing, dockless trips excluded).
 
 **Follow-up 2 — factor analysis** (`notebooks/03_factor_analysis.ipynb`): a Poisson GLM with Shapley decomposition explains 94% of daily-trip deviance: temperature/daylight 62%, precipitation/snow 12%, school & university breaks 8%, humidity/cloud 7%, wind 7%, city events 2.5%, weekday 1.5%. The weekday effect looks small overall only because members (weekday) and casual riders (weekend) move in opposite directions. To separate the **academic calendar** from temperature, trips starting within 800 m of a campus are compared with the rest of the city; around UChicago and Northwestern, departures fall by **72% / 80%** during breaks (UIC −40%, winter break only), robust to weather adjustment and to placebo (shifted) schedules. Calendar and event dates were taken only from official calendars/news that could be verified (sources in the notebook). Chicago Marathon day: +59%; Lollapalooza: +19%.
+
+**Business plan & recommendations** ([`BUSINESS_PLAN.md`](BUSINESS_PLAN.md), Japanese): the winning angle is *the same service level with fewer rebalancing moves* — a forecast-driven plan needs 27–38% fewer bike handlings than a historical-average plan for the same reduction in lost trips (simulation), and rebalancing is 30–40% of running costs in Japanese public data (MLIT, 2019 survey; dated). Building in-house (placeholder cost ¥33M/yr) breaks even only at an annual rebalancing spend of ≈¥130M (25% savings) to ≈¥330M (10%); smaller operators should buy or share. It ends with five recommendations, a 90-day plan with Go/No-Go gates, and decisions requested from management.
 
 **Business proposal** ([`BUSINESS_PROPOSAL.md`](BUSINESS_PROPOSAL.md), in Japanese, for port-based micro-mobility operators): with placeholder economics (¥300 fare, 50% recapture), rebalancing pays back only if one bike handling costs ≲ ¥45 (first 250 handlings per day) because only 0.14–0.30 lost trips are recovered per handling at Chicago's low failure rate (1.3%). The proposal therefore recommends measuring the operator's own failure rate first (Phase 0), targeting high-value stations/hours and piggybacking on battery-swap rounds, and reusing the forecasting for staffing/vehicle planning, campus-linked port operations and member/casual-specific demand programs — all to be validated by A/B tests.
 
