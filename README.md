@@ -16,7 +16,7 @@
 | **Q1** 利用量を左右する気象・時間要因は？ | 可視化・相関分析・重回帰 | 気温が支配的（相関 **+0.90**、標準化係数 +7,060 件/日）。Test **R² = 0.874** |
 | **Q2** 利用パターンでステーションを分類すると？ | 時間帯別利用比率 → **K-means (k=3)** | 3タイプに分類。ビジネス街集中型がループ地区（中心業務地区）に地理的に集中 |
 | **Q3** 出発・到着の非対称性から偏在をどう捉える？ | 純流量・OD分析・再配置優先度スコア | 平日は 7時に流入超 / 17–18時に流出超。補充・回収が必要な駅をスコアで順位付け |
-| **続編** 偏在をどう解決する？ | LightGBM 需要予測 → 予算つき最適配分 → 実ログでシミュレーション | 1日1,000台の再配置で機会損失を **約半減（−52%）**。予測精度が次のボトルネック |
+| **続編** 偏在をどう解決する？ | LightGBM 需要予測 → 予算つき最適配分 → 実ログでシミュレーション | 1日1,000台（朝・昼・夕方前の3回）の再配置で機会損失を **約56%削減**。夕方ピークは未解決 |
 
 ## 主な分析結果
 
@@ -78,11 +78,12 @@
 | 結果（テスト期間 60 日） | |
 |---|---|
 | 再配置なしの機会損失 | 約 **242 件/日**（全乗降の約 1.3%） |
-| 最適化＋LightGBM（1 日 1,000 台を取り扱う） | **−52%**（約 126 件/日の削減） |
-| 同じ予算で「過去平均」を予測に使った場合 | −45%（予測モデルの上乗せ約 7 ポイント） |
-| 完全予測を仮定した上限 | −81%（予算 2,000 台で −92%） |
-| 今の偏りを 50% に戻すだけのルール | **+21% 悪化**（朝にあふれた駅は夕方に空になるため） |
-| 効果が大きい場所 | ビジネス街集中型 −68%（108.5→34.6 件/日）、時間帯は 8〜9 時台 |
+| 最適化＋LightGBM（1 日 1,000 台を取り扱う・3 ラウンド） | **−56%**（約 136 件/日の削減）／2,000 台で −62% |
+| 同じ予算で「過去平均」を予測に使った場合 | −48%（予測モデルの上乗せ約 8 ポイント） |
+| 完全予測を仮定した上限 | −81%（予算 2,000 台で −91%） |
+| ラウンド数の効果 | 2 回（5 時・13 時）では −52% で頭打ち → 夕方前を足した 3 回（5 時・11 時・16 時）で 2,000 台まで伸びる |
+| 今の偏りを 50% に戻すだけのルール | 効かない（1,000 台で −8%＝悪化、4,000 台でようやく +5%） |
+| 効果が大きい場所 | ビジネス街集中型 −71%（108.5→31.6 件/日）、時間帯は 8〜9 時台 |
 
 ![budget curve](images/p2_fig2_budget_curve.png)
 
@@ -91,11 +92,11 @@
 | ![forecast](images/p2_fig1_forecast.png) | ![when where](images/p2_fig3_when_where.png) |
 
 - 予測の精度（WAPE）は 0.84 で、「直近週と同じ時間」(1.03) や「過去平均」(1.08) より良好。日次の合計誤差は約 16%。
-- 予算を増やしても頭打ちになる（約 −52%）一方、完全予測なら伸び続けるため、**ボトルネックは作業量ではなく予測精度**。
-- 最適化が出した **平日朝 5 時の事前配置**：ビジネス街集中型の駅から約 240 台を回収し、観光・汎用型の駅に約 112 台を補充（[地図](https://7-taisei.github.io/divvy-bikeshare-demand-analysis/maps/morning_positioning_plan.html) ／ [CSV](docs/morning_positioning_plan.csv)）。
-- **未解決**：18 時台の夕方ピークはほぼ改善せず、13 時の 1 回だけの再配置では不足。夕方前のラウンド追加が次の課題。
+- 予算を増やすと効果は伸びるが逓減する（1 台あたりの回避件数：250 台で 0.30 → 1,000 台で 0.14 → 2,000 台で 0.08）。完全予測との差（約 25 ポイント）は**予測精度の伸びしろ**。
+- 最適化が出した **平日朝 5 時の事前配置**：ビジネス街集中型の駅から約 195 台を回収し、観光・汎用型の駅に約 88 台を補充（[地図](https://7-taisei.github.io/divvy-bikeshare-demand-analysis/maps/morning_positioning_plan.html) ／ [CSV](docs/morning_positioning_plan.csv)）。
+- **未解決**：夕方前（16 時）のラウンドを足しても、18 時台の夕方ピークは 13.6 → 11.1 件/日と改善が小さい。帰宅ラッシュ向けの対策（台数配分・時刻の見直し）が次の課題。ラウンド時刻は検証期間（2 月＝冬）で選んだ点にも注意。
 
-> **シミュレーションであり、実運用での検証ではありません。** 朝の在庫を定員の 50% にリセットする仮定、定員が公開フィードの現在値である点、天気予報を完全と仮定した点、トラックの経路・時間が未考慮な点、ドックレスのトリップ（全体の約 27%）が対象外である点が結果に影響します。詳細はノートブック末尾に記載しています。
+> **シミュレーションであり、実運用での検証ではありません。** 朝の在庫を定員の 50% にリセットする仮定、定員が公開フィードの現在値である点、天気予報を完全と仮定した点、回収台数と補充台数の保存則を課していない点、トラックの経路・時間が未考慮な点、ドックレスのトリップ（全体の約 27%）が対象外である点が結果に影響します。詳細はノートブック末尾に記載しています。
 
 ## データと前処理
 
@@ -119,7 +120,7 @@
 ### 今後の展望
 
 1. 気温の影響を除いた学術カレンダー効果の定量化
-2. 夕方前の再配置ラウンドの追加と、トラックの経路・時間を含めた一体最適化（続編で時間帯別の配分までは実施済み）
+2. 夕方ピーク（18 時台）向けの対策と、保存則・トラックの経路・時間を含めた一体最適化（朝・昼・夕方前の 3 ラウンド化までは実施済み）
 3. 予測の不確実性（分位点予測）を最適化に直接入れる／過少予測の補正
 4. 日本の都市（東京・大阪など）のポート型データへの適用
 
@@ -178,7 +179,7 @@ The motivation comes from my own daily use of Japan's LUUP e-bike/e-scooter shar
 | Q2. Can stations be grouped by usage pattern? | 48-dim hourly usage ratios → K-means (k = 3) | 3 types: business-district (96 stations), mixed residential (152), tourist/general (444). Using time profiles only, the business cluster concentrates in the Chicago Loop. |
 | Q3. How does the imbalance look? | Net flow (departures − arrivals), OD analysis, priority score | Weekdays: net inflow ≈ 7 am, net outflow ≈ 5–6 pm. Priority score = \|net flow\| × log(total trips) ranks stations needing restocking (e.g., Columbus Dr & Randolph St) or pickup (e.g., Franklin St & Monroe St). Restock/pickup stations sit close together downtown, suggesting short-distance rebalancing. |
 
-**Follow-up — from diagnosis to a solution** (`notebooks/02_demand_forecast_and_rebalancing.ipynb`): a LightGBM station×hour demand forecast feeds a budgeted allocation (convex expected-loss per station, solved greedily) and is evaluated by replaying the real trip log of Mar–Apr 2026 (held out). With ~1,000 bike-handlings per day the simulated lost demand (failed rentals + failed returns) falls by **52%** (from ~242/day); a historical-average forecast achieves 45%, a perfect forecast 81%. Gains concentrate in the morning business-district stations (−68%); the evening peak is not solved yet. This is a **simulation** under stated assumptions (50% morning reset, current dock capacities from the public GBFS feed, perfect weather forecast, no truck routing, dockless trips excluded).
+**Follow-up — from diagnosis to a solution** (`notebooks/02_demand_forecast_and_rebalancing.ipynb`): a LightGBM station×hour demand forecast feeds a budgeted allocation (convex expected-loss per station, solved greedily) and is evaluated by replaying the real trip log of Mar–Apr 2026 (held out). With ~1,000 bike-handlings per day in three rounds (05:00 / 11:00 / 16:00, chosen on a validation month) the simulated lost demand (failed rentals + failed returns) falls by **56%** (from ~242/day) and by 62% at 2,000; a historical-average forecast achieves 48%, a perfect forecast 81%. Gains concentrate in the morning business-district stations (−71%); the 18:00 evening peak improves only modestly (13.6 → 11.1 per day) and remains unsolved. This is a **simulation** under stated assumptions (50% morning reset, current dock capacities from the public GBFS feed, perfect weather forecast, no conservation of bikes between pick-ups and drop-offs, no truck routing, dockless trips excluded).
 
 Interactive maps (GitHub Pages): station clusters, top-50 OD flows, rebalancing priority, weekday-morning pre-positioning plan — see the links above.
 
