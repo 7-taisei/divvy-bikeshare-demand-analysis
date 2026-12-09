@@ -17,6 +17,8 @@
 | **Q2** 利用パターンでステーションを分類すると？ | 時間帯別利用比率 → **K-means (k=3)** | 3タイプに分類。ビジネス街集中型がループ地区（中心業務地区）に地理的に集中 |
 | **Q3** 出発・到着の非対称性から偏在をどう捉える？ | 純流量・OD分析・再配置優先度スコア | 平日は 7時に流入超 / 17–18時に流出超。補充・回収が必要な駅をスコアで順位付け |
 | **続編** 偏在をどう解決する？ | LightGBM 需要予測 → 予算つき最適配分 → 実ログでシミュレーション | 1日1,000台（朝・昼・夕方前の3回）の再配置で機会損失を **約56%削減**。夕方ピークは未解決 |
+| **続編2** 何が利用を動かす？ | 気象・曜日・**学術カレンダー**・イベントの GLM＋Shapley 分解、キャンパス周辺の対照地域比較＋プラセボ検定 | 変動の約94%を説明（気温・日照 62%、降水 12%、学校・大学の休み 8%）。**大学周辺は休み期間に −72%（UChicago）／−80%（Northwestern）** |
+| **事業提案** | 上記を事業の意思決定に落とし込み（仮置きの前提つきユニットエコノミクス） | [**事業提案書**](BUSINESS_PROPOSAL.md)：再配置は単独では赤字になりうる（取り扱い 1 回 ≲45 円が必要）→ 絞り込み・巡回への相乗り・運用計画への展開を提案 |
 
 ## 主な分析結果
 
@@ -98,13 +100,43 @@
 
 > **シミュレーションであり、実運用での検証ではありません。** 朝の在庫を定員の 50% にリセットする仮定、定員が公開フィードの現在値である点、天気予報を完全と仮定した点、回収台数と補充台数の保存則を課していない点、トラックの経路・時間が未考慮な点、ドックレスのトリップ（全体の約 27%）が対象外である点が結果に影響します。詳細はノートブック末尾に記載しています。
 
+## 続編2：要因分析（天候・曜日・学術カレンダー・イベント）
+
+前編の限界だった「気温と学期サイクルが重なり、**学術カレンダーの効果を気温と分離できない**」を、キャンパス周辺と市内ほかの地域を比べる方法で分離しました（[`notebooks/03_factor_analysis.ipynb`](notebooks/03_factor_analysis.ipynb)）。学術カレンダー・イベントの日付は、**公式カレンダー・報道で確認できたものだけ**を使い、出典はノートブックに記載しています。
+
+| 結果 | 内容 |
+|---|---|
+| 変動の説明（日次利用件数、Shapley 分解、説明率 94%） | 気温・日照 **62%**／降水・降雪 12%／学校・大学の休み 8%／湿度・雲量 7%／風 7%／イベント 2.5%／曜日 1.5%／祝日 0.2% |
+| 曜日は全体では小さく見えるが… | 会員（平日が多い）と非会員（週末が多い）で**逆向きに動くため打ち消し合う**。区分別では寄与が 7〜8% |
+| 学術カレンダー（キャンパス半径 800m、市内ほかを対照） | 休み期間に **UChicago −72%、Northwestern −80%、UIC −40%（冬休みのみ）**。気象を調整しても大きさはほぼ同じで、休み日程をずらしたプラセボでは再現されない |
+| 気象 what-if（基準日＝水曜・約 12℃） | 通勤時間帯の雨 5mm で −19%、気温 25℃ で +49%、0℃ で −55%、風 +10km/h で −9% |
+| 会員と非会員 | 気温 25℃ で会員 +35%・非会員 +79%。土曜は会員 −24%・非会員 +69% |
+| イベント | Chicago Marathon（10/12）+59%、Lollapalooza +19%。他の 5 イベントは小さい |
+
+![factors](images/p3_fig1_factor_importance.png)
+
+| キャンパス周辺（学期の効果） | 気温の効果（会員 vs 非会員） |
+|---|---|
+| ![campus](images/p3_fig4_campus_calendar.png) | ![temperature](images/p3_fig3_temperature_by_segment.png) |
+
+> **注意**：1 都市・1 年のデータで、観察データの関連の分析です（因果ではありません）。UIC は冬休みのみ、DePaul・Loyola・IIT は学期日程を確認できず対象外。全体モデルの「学校・大学の休み」には年末年始の影響が混ざる可能性があり、純粋な学期効果はキャンパス別分析のほうが信頼できます。
+
+## 事業提案：国内のポート型シェアサイクル／マイクロモビリティ事業者へ
+
+[**BUSINESS_PROPOSAL.md**](BUSINESS_PROPOSAL.md) に、上の分析を事業に落とし込んだ提案をまとめました。要点：
+
+- **再配置は「単独では赤字になりうる」**：1 日 1,000 台の再配置で機会損失を 56% 減らせても、取り扱い 1 台あたりに回収できる利用は 0.14 件。運賃 300 円・再獲得率 50% の**仮置き**では、**1 回の取り扱い費用が 45 円（最初の 250 台）以下でないと赤字**。シカゴの機会損失率は 1.3% と低く、自社の水準で逆転しうるかが論点。
+- そこで、①機会損失の**見える化（Phase 0）**、②**効果の大きい駅・時間帯への絞り込み**と、バッテリー交換の巡回への**相乗り**、③同じ予測基盤を**人員・車両計画**、**キャンパス連動のポート運用**、**利用者区分別の需要づくり**・イベント対応にも使う、という段階導入を提案。
+- 金額はすべて仮置き（自社データで置き換える前提）。判断基準（Go/No-Go）と A/B 試験の設計も記載。
+
 ## データと前処理
 
 | データ | 内容 | 入手 |
 |---|---|---|
 | Divvy Trip Data | 2025-05〜2026-04 の月次CSV 12ファイル、**5,697,455 行** | [公式S3](https://divvy-tripdata.s3.amazonaws.com/index.html)（Lyft Bikes and Scooters, LLC 提供） |
-| 気象 | 日次の平均気温・降水量合計・最大風速（シカゴ 41.85, −87.65） | [Open-Meteo Historical Weather API](https://open-meteo.com)（キー不要） |
+| 気象 | 日次の平均気温・降水量合計・最大風速（シカゴ 41.85, −87.65）。続編 2 では体感温度・湿度・降雪・雲量・突風・日照時間・通勤時間帯の降水も使用 | [Open-Meteo Historical Weather API](https://open-meteo.com)（キー不要） |
 | 祝日 | イリノイ州の祝日 13 日 | [`holidays`](https://github.com/vacanza/python-holidays) |
+| 学術カレンダー・イベント | UChicago／Northwestern／UIC／CPS の休み期間、市内大型イベント 7 件 | 公式カレンダー・報道（出典はノートブック 03 と[事業提案書](BUSINESS_PROPOSAL.md)に記載） |
 
 - 乗車時間 1 分未満・24 時間超を除外（**161,778 件、約 2.8%** → 5,535,677 件）
 - 5月ファイルに混入していた 4/30 分を除き、**365 日**（2025-05-01〜2026-04-30）の日次テーブルに集計して気象と結合（欠損 0）
@@ -114,12 +146,12 @@
 
 - **対象はシカゴ1都市・1年分**です。東京・大阪など日本の都市にそのまま一般化はできません（特に 35℃超の夏季に気温の非線形効果が出る可能性は未検証）。
 - 到着ステーション名が欠損しているトリップが約 **21%**（1,157,898 件）あります。純流量は「出発数 − 到着数」のため、**絶対値ではなく駅間・時間帯間の相対比較**として読むのが適切です。
-- 月を数値（1〜12）として線形モデルに入れており、季節性の表現としては単純化しています。気温と学期サイクルは時期が重なるため、大学周辺の需要変動（学術カレンダー効果）は気温と分離できていません（ノートブック後半に探索的な集計あり）。
+- 前編（01）では月を数値（1〜12）として線形モデルに入れており、季節性の表現としては単純化しています。気温と学期サイクルが重なる点は、続編 2（03）でキャンパス周辺と市内ほかの比較により分離しました（ただし 1 都市・1 年のため季節との完全な分離ではありません）。
 - クラスタ名（ビジネス街集中型など）は時間帯プロファイルと立地からの**解釈**であり、クラスタリング自体が与えたラベルではありません。
 
 ### 今後の展望
 
-1. 気温の影響を除いた学術カレンダー効果の定量化
+1. 続編 2 の要因（学期・イベント・天候）を駅×時間帯の需要予測に組み込む（キャンパス周辺駅への学期変数、会員区分別の予測）
 2. 夕方ピーク（18 時台）向けの対策と、保存則・トラックの経路・時間を含めた一体最適化（朝・昼・夕方前の 3 ラウンド化までは実施済み）
 3. 予測の不確実性（分位点予測）を最適化に直接入れる／過少予測の補正
 4. 日本の都市（東京・大阪など）のポート型データへの適用
@@ -129,10 +161,14 @@
 ```
 ├── notebooks/
 │   ├── 01_divvy_bikeshare_analysis.ipynb         # 前編：要因分析・クラスタリング・偏在分析（Colab 用）
-│   └── 02_demand_forecast_and_rebalancing.ipynb  # 続編：需要予測 → 再配置の最適化
+│   ├── 02_demand_forecast_and_rebalancing.ipynb  # 続編：需要予測 → 再配置の最適化
+│   └── 03_factor_analysis.ipynb                  # 続編2：要因分析（天候・曜日・学術カレンダー・イベント）
 ├── src/
 │   ├── prepare_data.py                        # 続編用のデータ整形（駅×時間帯の出発/到着、分単位イベント、時間別気象）
-│   └── rebal.py                               # 特徴量・予算つき最適配分
+│   ├── rebal.py                               # 特徴量・予算つき最適配分
+│   ├── prepare_factor_data.py                 # 続編2用のデータ整形（利用者区分・キャンパス周辺・拡張気象）
+│   └── business_case.py                       # 事業提案書の数値（ユニットエコノミクス）の再現
+├── BUSINESS_PROPOSAL.md                       # 事業提案書
 ├── images/                                    # ノートブックから書き出した図
 ├── docs/                                      # GitHub Pages（インタラクティブ地図）と朝の配置プランCSV
 ├── data/README.md                             # データの取得方法
@@ -153,6 +189,14 @@ jupyter lab notebooks/01_divvy_bikeshare_analysis.ipynb
 ```bash
 python src/prepare_data.py data/raw data/ref data/processed
 jupyter lab notebooks/02_demand_forecast_and_rebalancing.ipynb
+```
+
+続編 2（03）と事業提案書の数値は、次で再現します（Open-Meteo への接続が必要。約 5 分）。
+
+```bash
+python src/prepare_factor_data.py data/raw data/processed
+jupyter lab notebooks/03_factor_analysis.ipynb
+python src/business_case.py data/processed/daily_counts.pkl
 ```
 
 **使用技術**: Python / pandas / NumPy / SciPy / scikit-learn（LinearRegression, K-means）/ LightGBM / matplotlib / seaborn / folium / Open-Meteo API / Divvy GBFS
@@ -180,6 +224,10 @@ The motivation comes from my own daily use of Japan's LUUP e-bike/e-scooter shar
 | Q3. How does the imbalance look? | Net flow (departures − arrivals), OD analysis, priority score | Weekdays: net inflow ≈ 7 am, net outflow ≈ 5–6 pm. Priority score = \|net flow\| × log(total trips) ranks stations needing restocking (e.g., Columbus Dr & Randolph St) or pickup (e.g., Franklin St & Monroe St). Restock/pickup stations sit close together downtown, suggesting short-distance rebalancing. |
 
 **Follow-up — from diagnosis to a solution** (`notebooks/02_demand_forecast_and_rebalancing.ipynb`): a LightGBM station×hour demand forecast feeds a budgeted allocation (convex expected-loss per station, solved greedily) and is evaluated by replaying the real trip log of Mar–Apr 2026 (held out). With ~1,000 bike-handlings per day in three rounds (05:00 / 11:00 / 16:00, chosen on a validation month) the simulated lost demand (failed rentals + failed returns) falls by **56%** (from ~242/day) and by 62% at 2,000; a historical-average forecast achieves 48%, a perfect forecast 81%. Gains concentrate in the morning business-district stations (−71%); the 18:00 evening peak improves only modestly (13.6 → 11.1 per day) and remains unsolved. This is a **simulation** under stated assumptions (50% morning reset, current dock capacities from the public GBFS feed, perfect weather forecast, no conservation of bikes between pick-ups and drop-offs, no truck routing, dockless trips excluded).
+
+**Follow-up 2 — factor analysis** (`notebooks/03_factor_analysis.ipynb`): a Poisson GLM with Shapley decomposition explains 94% of daily-trip deviance: temperature/daylight 62%, precipitation/snow 12%, school & university breaks 8%, humidity/cloud 7%, wind 7%, city events 2.5%, weekday 1.5%. The weekday effect looks small overall only because members (weekday) and casual riders (weekend) move in opposite directions. To separate the **academic calendar** from temperature, trips starting within 800 m of a campus are compared with the rest of the city; around UChicago and Northwestern, departures fall by **72% / 80%** during breaks (UIC −40%, winter break only), robust to weather adjustment and to placebo (shifted) schedules. Calendar and event dates were taken only from official calendars/news that could be verified (sources in the notebook). Chicago Marathon day: +59%; Lollapalooza: +19%.
+
+**Business proposal** ([`BUSINESS_PROPOSAL.md`](BUSINESS_PROPOSAL.md), in Japanese, for port-based micro-mobility operators): with placeholder economics (¥300 fare, 50% recapture), rebalancing pays back only if one bike handling costs ≲ ¥45 (first 250 handlings per day) because only 0.14–0.30 lost trips are recovered per handling at Chicago's low failure rate (1.3%). The proposal therefore recommends measuring the operator's own failure rate first (Phase 0), targeting high-value stations/hours and piggybacking on battery-swap rounds, and reusing the forecasting for staffing/vehicle planning, campus-linked port operations and member/casual-specific demand programs — all to be validated by A/B tests.
 
 Interactive maps (GitHub Pages): station clusters, top-50 OD flows, rebalancing priority, weekday-morning pre-positioning plan — see the links above.
 

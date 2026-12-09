@@ -4,6 +4,8 @@ scipy
 requests
 holidays
 scikit-learn
+statsmodels
+patsy
 lightgbm
 matplotlib
 seaborn
